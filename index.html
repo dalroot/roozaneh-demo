@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>روزنه ☀️ Roozaneh — اینترنت آزاد، امن و پایدار</title>
 <meta name="description" content="روزنه؛ وی‌پی‌ان سریع و امن با آی‌پی ثابت و تمیز، تانل ملی نیم‌بها، تست رایگان و تحویل آنی در ربات تلگرام.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e2238'/%3E%3Ccircle cx='32' cy='34' r='11' fill='%23ffb52e'/%3E%3Cellipse cx='32' cy='34' rx='21' ry='8.5' fill='none' stroke='%230dbd8b' stroke-width='2.6' transform='rotate(-18 32 34)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e2238'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%23ffdc96' stroke-opacity='.4' stroke-width='2'/%3E%3Ccircle cx='32' cy='33' r='13.5' fill='%23ffc21f'/%3E%3Ccircle cx='49' cy='24' r='3' fill='%23ffb52e'/%3E%3Ccircle cx='16' cy='21' r='4' fill='%2334d399'/%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('rz-theme')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -105,9 +105,131 @@ h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;
 @keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
 .s-a{--r:-6deg}.s-b{--r:5deg}.s-c{--r:4deg}.s-d{--r:-5deg}.phone{--r:-3deg}
+
+/* ===== Desktop orb engine: SunButton + SolarOrbits (canvas 60fps HiDPI, exact desktop spec) ===== */
+const sunC=$('#sunCanvas'), orbC=$('#orbitsCanvas');
+let orbStage='connected', orbEnergy=1, orbProgress=0, orbStep=0, orbT0=performance.now(), mxP=0, myP=0;
+addEventListener('pointermove',e=>{mxP=(e.clientX/innerWidth-.5)*2;myP=(e.clientY/innerHeight-.5)*2});
+function fitCanvas(c,base){const dpr=Math.min(devicePixelRatio||1,2.5);c.width=base*dpr;c.height=base*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return x}
+const sx=fitCanvas(sunC,340), ox=fitCanvas(orbC,356);
+const PLANETS=[
+ {r:108,size:4.0,night:'#FEF08A',day:'#D97706',speed:.55,phase:.6},
+ {r:136,size:4.5,night:'#60A5FA',day:'#0284C7',speed:.38,phase:2.6},
+ {r:164,size:4.1,night:'#FB923C',day:'#EA580C',speed:.27,phase:4.4}];
+const SEGMENTS=28;
+function drawOrbits(now){
+ const dark=document.documentElement.dataset.theme==='dark';
+ const cx=178+mxP*4.5, cy=178+myP*4.5, tt=now/1000;
+ ox.clearRect(0,0,356,356);
+ const dim=orbStage==='disconnected'?.3:(orbStage==='connecting'?.36+.48*orbProgress:1);
+ PLANETS.forEach(pl=>{
+  ox.beginPath();ox.arc(cx,cy,pl.r,0,Math.PI*2);
+  ox.strokeStyle=dark?'rgba(255,220,150,.15)':'rgba(180,120,30,.16)';ox.lineWidth=.85;ox.stroke();
+  const a=pl.phase+tt*pl.speed*(orbStage==='connected'?1:.3);
+  const col=dark?pl.night:pl.day;
+  for(let i=SEGMENTS;i>0;i--){
+   const a1=a-i*.035, a2=a-(i-1)*.035;
+   ox.beginPath();ox.moveTo(cx+Math.cos(a1)*pl.r,cy+Math.sin(a1)*pl.r);ox.lineTo(cx+Math.cos(a2)*pl.r,cy+Math.sin(a2)*pl.r);
+   ox.strokeStyle=col;ox.globalAlpha=(1-i/SEGMENTS)*.5*dim;ox.lineWidth=pl.size*(1-i/SEGMENTS)*.9+.4;ox.lineCap='round';ox.stroke();
+  }
+  const px=cx+Math.cos(a)*pl.r, py=cy+Math.sin(a)*pl.r;
+  const g=ox.createRadialGradient(px,py,0,px,py,pl.size*3.4);
+  g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');
+  ox.globalAlpha=.45*dim;ox.fillStyle=g;ox.beginPath();ox.arc(px,py,pl.size*3.4,0,Math.PI*2);ox.fill();
+  ox.globalAlpha=dim;ox.fillStyle=col;ox.beginPath();ox.arc(px,py,pl.size,0,Math.PI*2);ox.fill();ox.globalAlpha=1;
+ });
+}
+function drawSun(now){
+ const tt=now/1000;
+ if(orbStage==='connecting'){const k=Math.min((now-orbT0)/2100,1);orbEnergy=.36+(.84-.36)*k;orbProgress=k;const stIdx=k<.34?1:(k<.67?2:3);if(stIdx!==orbStep){orbStep=stIdx;stageUI(stIdx)}if(k>=1){orbStage='connected';orbEnergy=1;applyConn(true)}}
+ else if(orbStage==='disconnected'){orbEnergy=Math.max(orbEnergy-.015,.06)}
+ else{orbEnergy=Math.min(orbEnergy+.02,1)}
+ const breath=1+Math.sin(tt*1.5)*.022;
+ const R=82*breath*(0.8+0.2*orbEnergy);
+ const cx=170+mxP*4.5, cy=170+myP*4.5;
+ sx.clearRect(0,0,340,340);
+ const haloR=132+(170-132)*orbEnergy;
+ const halo=sx.createRadialGradient(cx,cy,R*.35,cx,cy,haloR);
+ halo.addColorStop(0,'rgba(255,205,70,'+(.5*orbEnergy)+')');
+ halo.addColorStop(.55,'rgba(255,170,40,'+(.2*orbEnergy)+')');
+ halo.addColorStop(1,'rgba(255,160,40,0)');
+ sx.fillStyle=halo;sx.beginPath();sx.arc(cx,cy,haloR,0,Math.PI*2);sx.fill();
+ if(orbStage==='disconnected'){
+  const g=sx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,'#3a4a5e');g.addColorStop(.6,'#141e2c');g.addColorStop(1,'#05090f');
+  sx.fillStyle=g;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+  sx.strokeStyle='rgba(160,190,220,.35)';sx.lineWidth=1.2;sx.stroke();
+ }else{
+  const g=sx.createRadialGradient(cx-R*.16,cy-R*.2,R*.05,cx,cy,R);
+  g.addColorStop(0,'#fffbe8');g.addColorStop(.35,'#ffe873');g.addColorStop(.7,'#ffc21f');g.addColorStop(.92,'#ff9d2e');g.addColorStop(1,'#ff8a2a');
+  sx.fillStyle=g;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+  const hi=sx.createRadialGradient(cx-R*.34,cy-R*.4,0,cx-R*.34,cy-R*.4,R*.55);
+  hi.addColorStop(0,'rgba(255,255,255,.6)');hi.addColorStop(1,'rgba(255,255,255,0)');
+  sx.fillStyle=hi;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+ }
+ if(orbStage==='connecting'){
+  sx.beginPath();sx.arc(cx,cy,R+14,0,Math.PI*2);sx.strokeStyle='rgba(255,181,46,.18)';sx.lineWidth=3.4;sx.stroke();
+  sx.beginPath();sx.arc(cx,cy,R+14,-Math.PI/2,-Math.PI/2+orbProgress*Math.PI*2);sx.strokeStyle='#ffb52e';sx.lineWidth=3.4;sx.lineCap='round';sx.stroke();
+ }
+}
+function orbLoop(now){drawOrbits(now);drawSun(now);requestAnimationFrame(orbLoop)}
+requestAnimationFrame(orbLoop);
+
+const STAGES={fa:[['در حال انتخاب سرور…','بهترین مسیر برای اینترنت تو انتخاب می‌شود.'],['در حال شروع هسته…','هستهٔ اتصال راه‌اندازی می‌شود.'],['در حال بررسی تونل…','سلامت تونل و نشت‌ها بررسی می‌شود.']],en:[['Selecting server…','Choosing the best route for your connection.'],['Starting core…','The connection core is starting.'],['Verifying tunnel…','Checking tunnel health and leaks.']]};
+function stageUI(i){
+ const s=STAGES[lang][i-1]; if(!s)return;
+ $('#orbState').textContent=s[0].replace('…','');
+ $('#connH').textContent=s[0]; $('#connP').textContent=s[1];
+ const pills=$('#stagePills'); pills.classList.add('show');
+ [...pills.children].forEach((el,j)=>{el.className=j+1<i?'done':(j+1===i?'cur':'')});
+}
+function applyConn(v){
+ on=v;sec=0;$('#sunStage').classList.toggle('off',!v);
+ $('#orbState').textContent=v?(lang==='fa'?'متصل است':'Connected'):(lang==='fa'?'قطع است':'Disconnected');
+ $('#connH').textContent=v?(lang==='fa'?'اتصال برقرار و امن است':T.en.connh):(lang==='fa'?'اتصال قطع است':T.en.connhOff);
+ $('#connP').textContent=v?(lang==='fa'?'ترافیک سیستم شما با هویت کامل از تونل رمزنگاری‌شده عبور می‌کند.':T.en.connp):(lang==='fa'?'روی گوی بزن تا دوباره وصل شوی.':'Tap the orb to reconnect.');
+ $('#stagePills').classList.remove('show'); orbStep=0;
+ if(!v)$('#orbTimer').textContent='00:00:00';
+ say(v?(lang==='fa'?'وصل شدیم! ☀️':'Connected! ☀️'):(lang==='fa'?'قطع شد… روی گوی بزن':'Disconnected… tap the orb'));
+}
 /* sun stage */
 .sun-stage{max-width:900px;margin:64px auto 0;position:relative;text-align:center}
-.stage-sky{position:relative;height:460px;display:grid;place-items:center}
+.stage-sky{position:relative;height:470px;display:grid;place-items:center}
+.orb-wrap{position:relative;width:min(430px,94vw);aspect-ratio:1;z-index:2}
+.orb-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+#sunCanvas{cursor:pointer}
+.orb-label{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:3}
+.orb-label .st{font-weight:900;font-size:1.25rem;color:#7a3c00;display:block;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.orb-label .tm{font-family:"JetBrains Mono",monospace;font-weight:700;color:#8a5a12;font-size:.92rem;display:block;margin-top:4px}
+.sun-stage.off .orb-label .st{color:#9fb4c8;text-shadow:none}
+.sun-stage.off .orb-label .tm{color:#7d93a8}
+.tun-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.78rem;font-weight:800;color:var(--muted);box-shadow:var(--shadow);margin-bottom:6px}
+.tun-pill svg{width:15px;height:15px}
+.tun-pill .tun-sh{color:#0dbd8b;transition:color .4s}
+.sun-stage.off .tun-pill .tun-sh{color:#f59e0b}
+.moon{position:absolute;top:14px;inset-inline-end:10px;z-index:5;width:52px;height:52px;display:block}
+.moon-ring{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(52,211,153,.36);animation:spin 9s linear infinite}
+.moon-ring i{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 9px #fbbf24,0 0 14px rgba(52,211,153,.65)}
+.moon-corona{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 28% 28%,rgba(251,191,36,.72),rgba(52,211,153,.82) 48%,rgba(16,185,129,.28) 76%,transparent 100%);filter:blur(6px);transform:scale(1.24)}
+.moon-body{position:relative;width:44px;height:44px;margin:4px;border-radius:50%;border:1.5px solid rgba(110,231,183,.85);background:radial-gradient(circle at 30% 26%,#e2e8f0,#94a3b8 34%,#475569 64%,#1e293b 86%,#0f172a);box-shadow:inset -7px -7px 14px rgba(2,6,23,.82),inset 3px 3px 8px rgba(255,255,255,.55),0 0 20px rgba(52,211,153,.55),0 0 34px rgba(245,158,11,.32);overflow:hidden;transition:transform .3s}
+.moon:hover .moon-body{transform:scale(1.08)}
+.moon-body i{position:absolute;border-radius:50%;background:rgba(30,41,59,.28);filter:blur(.4px)}
+.moon-flag{position:absolute;bottom:-3px;inset-inline-end:-3px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(30,41,59,.62);border:1px solid rgba(110,231,183,.78);box-shadow:0 0 10px rgba(52,211,153,.45);z-index:2}
+.moon-tip{position:absolute;top:60px;inset-inline-end:0;background:var(--card);border:1px solid rgba(52,211,153,.32);border-radius:12px;padding:6px 10px;font-size:.68rem;font-weight:800;white-space:nowrap;box-shadow:var(--shadow);opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none;color:var(--text)}
+.moon-tip small{display:block;font-weight:600;color:var(--muted);font-size:.62rem}
+.moon:hover .moon-tip{opacity:1;transform:none}
+.sun-stage.off .moon{opacity:.45}
+.sun-stage.off .moon-ring{animation:none;border-color:rgba(148,163,184,.2)}
+.sun-stage.off .moon-corona{background:radial-gradient(circle,rgba(148,163,184,.26),transparent 72%);filter:blur(2px)}
+.sun-stage.off .moon-flag{display:none}
+.stage-pills{display:none;justify-content:center;gap:6px;margin-top:10px}
+.stage-pills.show{display:flex}
+.stage-pills span{height:4px;border-radius:999px;background:rgba(148,163,184,.24);transition:.4s;width:8px}
+.stage-pills span.done{background:var(--amber)}
+.stage-pills span.cur{width:26px;background:var(--amber)}
+.srv-card .flag-tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--card2);border:1px solid var(--line);flex-shrink:0}
+.srv-card{cursor:pointer}
+.msg.shown{opacity:1;transform:none}
 .rays{position:absolute;width:min(560px,115vw);height:min(560px,115vw);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,190,60,.22) 0 8deg,transparent 8deg 24deg,rgba(255,190,60,.16) 24deg 32deg,transparent 32deg 48deg,rgba(255,190,60,.22) 48deg 56deg,transparent 56deg 72deg,rgba(255,190,60,.16) 72deg 80deg,transparent 80deg 96deg,rgba(255,190,60,.22) 96deg 104deg,transparent 104deg 120deg,rgba(255,190,60,.16) 120deg 128deg,transparent 128deg 144deg,rgba(255,190,60,.22) 144deg 152deg,transparent 152deg 168deg,rgba(255,190,60,.16) 168deg 176deg,transparent 176deg 192deg,rgba(255,190,60,.22) 192deg 200deg,transparent 200deg 216deg,rgba(255,190,60,.16) 216deg 224deg,transparent 224deg 240deg,rgba(255,190,60,.22) 240deg 248deg,transparent 248deg 264deg,rgba(255,190,60,.16) 264deg 272deg,transparent 272deg 288deg,rgba(255,190,60,.22) 288deg 296deg,transparent 296deg 312deg,rgba(255,190,60,.16) 312deg 320deg,transparent 320deg 336deg,rgba(255,190,60,.22) 336deg 344deg,transparent 344deg 360deg);-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);animation:spin 46s linear infinite;opacity:.9}
 .sun-stage.off .rays{opacity:.12;animation-play-state:paused}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -301,8 +423,8 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 110px;tex
 <linearGradient id="rzTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16324f"/><stop offset="100%" stop-color="#0a1a2e"/></linearGradient>
 <radialGradient id="rzSun" cx="42%" cy="34%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="55%" stop-color="#ffb52e"/><stop offset="100%" stop-color="#ff7a3c"/></radialGradient>
 <radialGradient id="plG" cx="38%" cy="30%"><stop offset="0%" stop-color="#c9f7e6"/><stop offset="55%" stop-color="#18c98f"/><stop offset="100%" stop-color="#0a7a5c"/></radialGradient>
-<symbol id="rz-logo" viewBox="0 0 64 64"><defs><radialGradient id="rzSunHi" cx="40%" cy="32%"><stop offset="0%" stop-color="#fff8d6"/><stop offset="45%" stop-color="#ffd23e"/><stop offset="80%" stop-color="#ff9d2e"/><stop offset="100%" stop-color="#ff7a3c"/></radialGradient><linearGradient id="rzTileHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3a5c"/><stop offset="100%" stop-color="#0a1a2e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#rzTileHi)"/><rect x="1.2" y="1.2" width="61.6" height="61.6" rx="13.8" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/><g fill="#ffb52e"><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6"/><rect x="30.4" y="50.6" width="3.2" height="6.4" rx="1.6" transform="rotate(180 32 54)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(45 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(90 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(135 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(180 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(225 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(270 32 34)"/><rect x="30.4" y="11" width="3.2" height="6.4" rx="1.6" transform="rotate(315 32 34)"/></g><ellipse cx="32" cy="35" rx="21" ry="8.6" fill="none" stroke="#0dbd8b" stroke-width="2.3" transform="rotate(-18 32 35)"/><circle cx="32" cy="34" r="12.2" fill="url(#rzSunHi)"/><ellipse cx="28.4" cy="29.6" rx="4.4" ry="2.8" fill="rgba(255,255,255,.5)" transform="rotate(-24 28.4 29.6)"/><circle cx="50.5" cy="26.5" r="2.7" fill="#2aabee"/><circle cx="50.5" cy="26.5" r="4.6" fill="rgba(42,171,238,.22)"/></symbol>
-<symbol id="rz-tiny" viewBox="0 0 64 64"><circle cx="32" cy="32" r="15" fill="url(#rzSun)"/><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g></symbol>
+<symbol id="rz-logo" viewBox="0 0 64 64"><defs><radialGradient id="rzOrb" cx="50%" cy="46%"><stop offset="0%" stop-color="#fffbe8"/><stop offset="38%" stop-color="#ffe873"/><stop offset="72%" stop-color="#ffc21f"/><stop offset="92%" stop-color="#ff9d2e"/><stop offset="100%" stop-color="#ff8a2a"/></radialGradient><radialGradient id="rzGlow" cx="50%" cy="50%"><stop offset="0%" stop-color="rgba(255,200,60,.55)"/><stop offset="60%" stop-color="rgba(255,170,40,.22)"/><stop offset="100%" stop-color="rgba(255,170,40,0)"/></radialGradient><radialGradient id="rzPlanet" cx="38%" cy="32%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#0a7a5c"/></radialGradient><linearGradient id="rzTileHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#142c49"/><stop offset="100%" stop-color="#081627"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#rzTileHi)"/><rect x="1.2" y="1.2" width="61.6" height="61.6" rx="13.8" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/><circle cx="32" cy="33" r="24" fill="url(#rzGlow)"/><circle cx="32" cy="33" r="20.5" fill="none" stroke="rgba(255,220,150,.28)" stroke-width="1"/><circle cx="32" cy="33" r="16.8" fill="none" stroke="rgba(255,220,150,.4)" stroke-width="1"/><path d="M18.5 22.5A20.5 20.5 0 0 1 49 24" fill="none" stroke="#ff9d2e" stroke-width="1.6" stroke-linecap="round"/><path d="M24 50.5A20.5 20.5 0 0 0 45 50" fill="none" stroke="#2aabee" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="33" r="12.6" fill="url(#rzOrb)"/><ellipse cx="27.6" cy="27.8" rx="4.6" ry="3" fill="rgba(255,255,255,.55)" transform="rotate(-24 27.6 27.8)"/><circle cx="49.6" cy="24.6" r="2.2" fill="#ffb52e"/><circle cx="49.6" cy="24.6" r="4" fill="rgba(255,181,46,.25)"/><circle cx="34.5" cy="53.4" r="2" fill="#2aabee"/><circle cx="34.5" cy="53.4" r="3.7" fill="rgba(42,171,238,.25)"/><circle cx="15.8" cy="21.5" r="3.6" fill="url(#rzPlanet)"/><circle cx="15.8" cy="21.5" r="5.6" fill="rgba(52,211,153,.2)"/><circle cx="14.6" cy="20.2" r="1.1" fill="rgba(255,255,255,.8)"/></symbol>
+<symbol id="rz-tiny" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0e2238"/><circle cx="32" cy="33" r="19" fill="none" stroke="rgba(255,220,150,.4)" stroke-width="2"/><circle cx="32" cy="33" r="13.5" fill="url(#rzOrb)"/><circle cx="49" cy="24" r="3" fill="#ffb52e"/><circle cx="16" cy="21" r="4" fill="#34d399"/></symbol>
 <symbol id="rz-arc" viewBox="0 0 64 64"><circle cx="32" cy="36" r="12" fill="url(#rzSun)"/><path d="M8 44a26 26 0 0 1 48 0" fill="none" stroke="#0dbd8b" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="44" r="3.4" fill="#2aabee"/><path d="M14 52h36" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></symbol>
 <symbol id="su-base" viewBox="0 0 100 100"><g fill="#ffb52e"><rect x="47" y="6" width="6" height="13" rx="3"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(45 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(90 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(135 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(180 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(225 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(270 50 50)"/><rect x="47" y="6" width="6" height="13" rx="3" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="25" fill="url(#rzSun)"/><ellipse cx="41" cy="40" rx="8" ry="5" fill="rgba(255,255,255,.45)" transform="rotate(-24 41 40)"/><circle cx="41" cy="48" r="3" fill="#7a3c00"/><circle cx="59" cy="48" r="3" fill="#7a3c00"/><path d="M42 57q8 6.5 16 0" stroke="#7a3c00" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="34" cy="56" r="4.2" fill="rgba(255,120,80,.5)"/><circle cx="66" cy="56" r="4.2" fill="rgba(255,120,80,.5)"/></symbol>
 <symbol id="su-agent" viewBox="0 0 100 100"><use href="#su-base"/><ellipse cx="50" cy="54" rx="38" ry="11" fill="none" stroke="#0dbd8b" stroke-width="3.2" transform="rotate(-16 50 54)"/><circle cx="84" cy="40" r="4.6" fill="#2aabee"/></symbol>
@@ -382,18 +504,14 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 110px;tex
   </div>
 
   <div class="sun-stage" id="sunStage">
+    <div style="text-align:center"><span class="tun-pill"><svg class="tun-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="tun">تونل سیستمی TUN</span></span></div>
     <div class="stage-sky" id="stageSky">
-      <div class="rays"></div><div class="halo"></div>
+      
       <div class="beam b-nl"></div><div class="beam b-uk"></div><div class="beam b-ir"></div>
       <div class="node n-nl"><span class="nd">🇳🇱</span><span data-i="l1">هلند</span><span class="np" id="pingNl">83 ms</span></div>
       <div class="node n-uk"><span class="nd">🇬🇧</span><span data-i="l2">انگلیس</span><span class="np" id="pingUk">92 ms</span></div>
       <div class="node n-ir"><span class="nd">🇮🇷</span><span data-i="l3s">تانل ملی</span><span class="np" data-i="half">نیم‌بها</span></div>
-      <div class="big-orb-wrap" id="orbWrap">
-        <div class="big-orbit bo1"><span class="odot"></span></div>
-        <div class="big-orbit bo2"><span class="odot"></span></div>
-        <div class="big-planet"></div>
-        <div class="big-orb"><span class="st" id="orbState" data-i="connected">متصل است</span><span class="tm" id="orbTimer">00:00:00</span></div>
-      </div>
+      <div class="orb-wrap" id="orbWrap"><canvas id="orbitsCanvas" width="356" height="356"></canvas><canvas id="sunCanvas" width="340" height="340" title="اتصال"></canvas><a class="moon" id="moonBtn" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" aria-label="پنجره امن روزنه"><span class="moon-corona"></span><span class="moon-ring"><i></i></span><span class="moon-body"><i style="top:6px;left:10px;width:12px;height:10px"></i><i style="top:18px;left:6px;width:8px;height:8px"></i><i style="top:10px;right:8px;width:10px;height:8px"></i></span><span class="moon-flag" id="moonFlag">🇳🇱</span><span class="moon-tip"><span data-i="moonT">پنجره امن روزنه</span><small id="moonSub">NL · Europe/Amsterdam</small></span></a><div class="orb-label"><span class="st" id="orbState" data-i="connected">متصل است</span><span class="tm" id="orbTimer">00:00:00</span></div></div>
     </div>
     <div class="live-chips">
       <span class="lchip">⬇️ <span data-i="sd5">دانلود</span> <b id="dlNum">0.0 MB/s</b></span>
@@ -404,9 +522,9 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 110px;tex
     <canvas class="spark" id="spark" width="1040" height="128"></canvas>
     <div class="stage-status">
       <div class="conn-h" id="connH" data-i="connh">اتصال برقرار و امن است</div>
-      <p data-i="connp">ترافیک سیستم شما با هویت کامل از تونل رمزنگاری‌شده عبور می‌کند.</p>
+      <p data-i="connp" id="connP">ترافیک سیستم شما با هویت کامل از تونل رمزنگاری‌شده عبور می‌کند.</p><div class="stage-pills" id="stagePills"><span></span><span></span><span></span></div>
     </div>
-    <div class="srv-card"><span class="sp">✦</span><span><b data-i="srv1">سرور هوشمند (خودکار)</b><small data-i="srv2">انتخاب خودکار بین ۸ مسیر فعال</small></span><span class="chg" data-i="srv3">تغییر سرور ‹</span></div>
+    <button type="button" class="srv-card" id="srvCard" style="font:inherit;text-align:start"><span class="flag-tile" id="srvFlag">🇳🇱</span><span style="flex:1"><b id="srvName">سرور هوشمند (خودکار)</b><small><span id="srvCity">هلند</span> · <bdi id="srvPing" style="color:#0dbd8b;font-weight:800">83ms</bdi></small></span><span class="chg"><span data-i="srv3">تغییر سرور</span> ‹</span></button>
   </div>
 </header>
 
@@ -571,7 +689,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 110px;tex
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const faText={}; $$('[data-i]').forEach(el=>faText[el.dataset.i]=el.textContent);
-const T={en:{brand:'Roozaneh',n1:'Guide',n2:'Features',n3:'Plans',n4:'Servers',n5:'FAQ',th1:'Dark',st1:'Clean fixed IP',st2:'Half-price national tunnel',st3:'Instant delivery',st4:'No leaks',h1a:'Free internet, through a',h1b:'safe Roozaneh',lede:'Calm, safe, always within reach. Netherlands and UK servers with a clean fixed IP and a half-price national tunnel — take a free test and judge for yourself.',cta1:'Get a free test',cta2:'View plans',bd1:'uptime',bd2:'real traffic',bd3:'configs per subscription',bd4:'Unlimited simultaneous users',ph0:'bot online',ph1:'Hi! Welcome to Roozaneh ☀️ Free, safe internet starts here.',ph2:'I want a free test',ph3:'Your test link is ready',ph4:'Connected! The speed is great 😍',ph5:'Standard plan activated for you',ph6:'Netherlands, UK and the national tunnel are ready.',l1:'Netherlands',l2:'United Kingdom',l3s:'National tunnel',half:'Half-price',connected:'Connected',sd5:'Download',sd6:'Upload',sd8:'Ping',tun:'System TUN tunnel',connh:'Connection established and secure',connp:'Your system traffic passes through the encrypted tunnel with a clean identity.',srv1:'Smart server (auto)',srv2:'Auto-pick among 8 active routes',srv3:'Change server ›',k1:'Start in minutes',t1:'Pick your device',s1:'Connection guides are ready for every device: install the app, paste your subscription link, connect.',copy:'Copy',k2:'Why Roozaneh',t2:'Built for Iran\u2019s internet',s2:'A half-price national tunnel plus next-gen protocols — simple for everyone, transparent for experts.',tg1:'Core',tg2:'Safety',tg3:'National',tg4:'Scale',tg5:'Honest',tg6:'Saver',f1t:'Clean fixed IP',f1p:'No captcha walls and no mid-work blocks — good for AI tools, YouTube and trading.',f2t:'No leaks',f2p:'DNS and WebRTC under control; verify it yourself with the free test on leak-check sites.',f3t:'Half-price national tunnel',f3p:'Domestic traffic counts at half to one-third, and pages open faster.',f4t:'Unlimited simultaneous users',f4p:'One subscription on phone, laptop and tablet — no device limit.',f5t:'Real 1:1 traffic',f5p:'No multipliers, no burn: every gigabyte you buy is a gigabyte you use.',f6t:'Leftover volume carries over',f6p:'Unused volume does not burn on renewal; it moves to the next period.',stt1:'Server uptime',stt2:'Configs per subscription',stt3:'NL ping from Iran',stt4:'Datacenter port',k3:'Pricing',t3:'Roozaneh plans',s3:'Rial card-to-card payment, receipt approval and instant subscription delivery in the bot.',p1t:'Economic',p2t:'Standard',p3t:'Professional',p4t:'Exclusive 3-month',per1:'monthly',per3:'90 days',toman:'toman',pop:'Roozaneh pick',pf1:'10 full configs',pf2:'NL + UK + national tunnel',pf3:'Unlimited simultaneous users',pf4:'Leftover volume carries over',pf5:'Cleaner dedicated IP',pf6:'Best value',buy:'Buy in the bot',sl1:'Build your own volume',sl2:'Move the slider; the monthly price updates instantly.',sl3:'Volume',sl4:'Monthly price',k4:'Locations',t4:'Roozaneh servers',s4:'Every subscription carries about ten configs: Reality and xhttp, direct and CDN, plus the national tunnel — no complex manual setup.',l1p:'Lowest-risk IP; health score 0 of 100',l2p:'Clean low-risk IP; no blacklists',l3:'Iran national tunnel',l3p:'Half-price traffic to one-third; faster page loads',k5:'How it works',t5:'From picking to connecting, three steps',s5:'No waiting, no technical maze — everything happens inside the Telegram bot.',w1t:'Pick a plan in the bot',w1p:'Or take the free test first and measure quality on your own connection.',w2t:'Pay and send the receipt',w2p:'Rial card-to-card; send the receipt in the bot for approval.',w3t:'Get your link instantly',w3p:'Your subscription link is issued; paste it into the app and connect.',k6:'Brand',t6:'One sun, one Roozaneh',s6:'The Roozaneh mark at every size: simple, warm, readable. Our character is the sun — like Telegram\u2019s duck, but ours shines.',m1:'Main mark',m1s:'App icon & avatar',m2:'Tiny mark',m2s:'Favicon & tiny sizes',m3:'Orbit mark',m3s:'Stickers & loading',m4:'Logo + wordmark',k7:'FAQ',t7:'Clear answers',s7:'Everything about tests, payment and connecting.',k8:'Roozaneh news',t8:'From the channel',s8:'Latest announcements and service improvements.',nw1t:'The unified Roozaneh site is here',nw1p:'Sales, free tests, connection guides and support now live on one unified site.',nw1d:'Dec 19, 2026',nw2t:'NL and UK servers got steadier',nw2p:'Reality and xhttp routes were tuned; NL ping from Iran is around 83 ms.',nw2d:'Dec 17, 2026',nw3t:'Test the no-leak promise yourself',nw3p:'With the free test, check on leak sites that your DNS and WebRTC stay controlled.',nw3d:'Dec 15, 2026',nw4t:'Leftover volume no longer burns',nw4p:'On renewal, unused volume moves to the next period — no burn, no multipliers.',nw4d:'Dec 12, 2026',ct1:'Start your sunrise',ct2:'Take the free test, measure it on your own connection, and activate your plan if you are happy.',fl1:'Buy bot',fl2:'Roozaneh channel',fl3:'Support',ft:'Roozaneh ☀️ Free, safe, stable internet — built with care for users in Iran.',disconnected:'Disconnected',connhOff:'Connection is off',connpOff:'Tap the sun to reconnect and secure your traffic.',copied:'Copied ✓',mq:['Instant delivery','Unlimited users','Real 1:1 traffic','Clean fixed IP','Half-price national tunnel','No leaks','VLESS Reality','xhttp','24/7 support','Free test']}};
+const T={en:{brand:'Roozaneh',n1:'Guide',n2:'Features',n3:'Plans',n4:'Servers',n5:'FAQ',th1:'Dark',st1:'Clean fixed IP',st2:'Half-price national tunnel',st3:'Instant delivery',st4:'No leaks',h1a:'Free internet, through a',h1b:'safe Roozaneh',lede:'Calm, safe, always within reach. Netherlands and UK servers with a clean fixed IP and a half-price national tunnel — take a free test and judge for yourself.',cta1:'Get a free test',cta2:'View plans',bd1:'uptime',bd2:'real traffic',bd3:'configs per subscription',bd4:'Unlimited simultaneous users',ph0:'bot online',ph1:'Hi! Welcome to Roozaneh ☀️ Free, safe internet starts here.',ph2:'I want a free test',ph3:'Your test link is ready',ph4:'Connected! The speed is great 😍',ph5:'Standard plan activated for you',ph6:'Netherlands, UK and the national tunnel are ready.',l1:'Netherlands',l2:'United Kingdom',l3s:'National tunnel',half:'Half-price',connected:'Connected',sd5:'Download',sd6:'Upload',sd8:'Ping',tun:'System TUN tunnel',moonT:'Roozaneh Stealth Window',connh:'Connection established and secure',connp:'Your system traffic passes through the encrypted tunnel with a clean identity.',srv1:'Smart server (auto)',srv2:'Auto-pick among 8 active routes',srv3:'Change server ›',k1:'Start in minutes',t1:'Pick your device',s1:'Connection guides are ready for every device: install the app, paste your subscription link, connect.',copy:'Copy',k2:'Why Roozaneh',t2:'Built for Iran\u2019s internet',s2:'A half-price national tunnel plus next-gen protocols — simple for everyone, transparent for experts.',tg1:'Core',tg2:'Safety',tg3:'National',tg4:'Scale',tg5:'Honest',tg6:'Saver',f1t:'Clean fixed IP',f1p:'No captcha walls and no mid-work blocks — good for AI tools, YouTube and trading.',f2t:'No leaks',f2p:'DNS and WebRTC under control; verify it yourself with the free test on leak-check sites.',f3t:'Half-price national tunnel',f3p:'Domestic traffic counts at half to one-third, and pages open faster.',f4t:'Unlimited simultaneous users',f4p:'One subscription on phone, laptop and tablet — no device limit.',f5t:'Real 1:1 traffic',f5p:'No multipliers, no burn: every gigabyte you buy is a gigabyte you use.',f6t:'Leftover volume carries over',f6p:'Unused volume does not burn on renewal; it moves to the next period.',stt1:'Server uptime',stt2:'Configs per subscription',stt3:'NL ping from Iran',stt4:'Datacenter port',k3:'Pricing',t3:'Roozaneh plans',s3:'Rial card-to-card payment, receipt approval and instant subscription delivery in the bot.',p1t:'Economic',p2t:'Standard',p3t:'Professional',p4t:'Exclusive 3-month',per1:'monthly',per3:'90 days',toman:'toman',pop:'Roozaneh pick',pf1:'10 full configs',pf2:'NL + UK + national tunnel',pf3:'Unlimited simultaneous users',pf4:'Leftover volume carries over',pf5:'Cleaner dedicated IP',pf6:'Best value',buy:'Buy in the bot',sl1:'Build your own volume',sl2:'Move the slider; the monthly price updates instantly.',sl3:'Volume',sl4:'Monthly price',k4:'Locations',t4:'Roozaneh servers',s4:'Every subscription carries about ten configs: Reality and xhttp, direct and CDN, plus the national tunnel — no complex manual setup.',l1p:'Lowest-risk IP; health score 0 of 100',l2p:'Clean low-risk IP; no blacklists',l3:'Iran national tunnel',l3p:'Half-price traffic to one-third; faster page loads',k5:'How it works',t5:'From picking to connecting, three steps',s5:'No waiting, no technical maze — everything happens inside the Telegram bot.',w1t:'Pick a plan in the bot',w1p:'Or take the free test first and measure quality on your own connection.',w2t:'Pay and send the receipt',w2p:'Rial card-to-card; send the receipt in the bot for approval.',w3t:'Get your link instantly',w3p:'Your subscription link is issued; paste it into the app and connect.',k6:'Brand',t6:'One sun, one Roozaneh',s6:'The Roozaneh mark at every size: simple, warm, readable. Our character is the sun — like Telegram\u2019s duck, but ours shines.',m1:'Main mark',m1s:'App icon & avatar',m2:'Tiny mark',m2s:'Favicon & tiny sizes',m3:'Orbit mark',m3s:'Stickers & loading',m4:'Logo + wordmark',k7:'FAQ',t7:'Clear answers',s7:'Everything about tests, payment and connecting.',k8:'Roozaneh news',t8:'From the channel',s8:'Latest announcements and service improvements.',nw1t:'The unified Roozaneh site is here',nw1p:'Sales, free tests, connection guides and support now live on one unified site.',nw1d:'Dec 19, 2026',nw2t:'NL and UK servers got steadier',nw2p:'Reality and xhttp routes were tuned; NL ping from Iran is around 83 ms.',nw2d:'Dec 17, 2026',nw3t:'Test the no-leak promise yourself',nw3p:'With the free test, check on leak sites that your DNS and WebRTC stay controlled.',nw3d:'Dec 15, 2026',nw4t:'Leftover volume no longer burns',nw4p:'On renewal, unused volume moves to the next period — no burn, no multipliers.',nw4d:'Dec 12, 2026',ct1:'Start your sunrise',ct2:'Take the free test, measure it on your own connection, and activate your plan if you are happy.',fl1:'Buy bot',fl2:'Roozaneh channel',fl3:'Support',ft:'Roozaneh ☀️ Free, safe, stable internet — built with care for users in Iran.',disconnected:'Disconnected',connhOff:'Connection is off',connpOff:'Tap the sun to reconnect and secure your traffic.',copied:'Copied ✓',mq:['Instant delivery','Unlimited users','Real 1:1 traffic','Clean fixed IP','Half-price national tunnel','No leaks','VLESS Reality','xhttp','24/7 support','Free test']}};
 let lang=localStorage.getItem('rz-lang')||'fa';
 function setLang(l){lang=l;localStorage.setItem('rz-lang',l);const html=document.documentElement;html.lang=l;html.dir=l==='fa'?'rtl':'ltr';$('#langLbl').textContent=l==='fa'?'فارسی':'English';
 $$('[data-i]').forEach(el=>{const k=el.dataset.i;el.textContent=l==='fa'?faText[k]:(T.en[k]??faText[k]);});
@@ -605,13 +723,110 @@ function priceFor(v){for(let i=0;i<TIERS.length-1;i++){const[a,pa]=TIERS[i],[b,p
 function fmt(n){return lang==='fa'?n.toLocaleString('fa-IR'):n.toLocaleString('en-US');}
 function updatePrice(){const v=+$('#volRange').value;$('#volOut').textContent=v+' GB';$('#priceOut').textContent=fmt(priceFor(v))+' '+(lang==='fa'?'تومان':'toman');}
 $('#volRange').addEventListener('input',updatePrice);
+
+/* ===== Desktop orb engine: SunButton + SolarOrbits (canvas 60fps HiDPI, exact desktop spec) ===== */
+const sunC=$('#sunCanvas'), orbC=$('#orbitsCanvas');
+let orbStage='connected', orbEnergy=1, orbProgress=0, orbStep=0, orbT0=performance.now(), mxP=0, myP=0;
+addEventListener('pointermove',e=>{mxP=(e.clientX/innerWidth-.5)*2;myP=(e.clientY/innerHeight-.5)*2});
+function fitCanvas(c,base){const dpr=Math.min(devicePixelRatio||1,2.5);c.width=base*dpr;c.height=base*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return x}
+const sx=fitCanvas(sunC,340), ox=fitCanvas(orbC,356);
+const PLANETS=[
+ {r:108,size:4.0,night:'#FEF08A',day:'#D97706',speed:.55,phase:.6},
+ {r:136,size:4.5,night:'#60A5FA',day:'#0284C7',speed:.38,phase:2.6},
+ {r:164,size:4.1,night:'#FB923C',day:'#EA580C',speed:.27,phase:4.4}];
+const SEGMENTS=28;
+function drawOrbits(now){
+ const dark=document.documentElement.dataset.theme==='dark';
+ const cx=178+mxP*4.5, cy=178+myP*4.5, tt=now/1000;
+ ox.clearRect(0,0,356,356);
+ const dim=orbStage==='disconnected'?.3:(orbStage==='connecting'?.36+.48*orbProgress:1);
+ PLANETS.forEach(pl=>{
+  ox.beginPath();ox.arc(cx,cy,pl.r,0,Math.PI*2);
+  ox.strokeStyle=dark?'rgba(255,220,150,.15)':'rgba(180,120,30,.16)';ox.lineWidth=.85;ox.stroke();
+  const a=pl.phase+tt*pl.speed*(orbStage==='connected'?1:.3);
+  const col=dark?pl.night:pl.day;
+  for(let i=SEGMENTS;i>0;i--){
+   const a1=a-i*.035, a2=a-(i-1)*.035;
+   ox.beginPath();ox.moveTo(cx+Math.cos(a1)*pl.r,cy+Math.sin(a1)*pl.r);ox.lineTo(cx+Math.cos(a2)*pl.r,cy+Math.sin(a2)*pl.r);
+   ox.strokeStyle=col;ox.globalAlpha=(1-i/SEGMENTS)*.5*dim;ox.lineWidth=pl.size*(1-i/SEGMENTS)*.9+.4;ox.lineCap='round';ox.stroke();
+  }
+  const px=cx+Math.cos(a)*pl.r, py=cy+Math.sin(a)*pl.r;
+  const g=ox.createRadialGradient(px,py,0,px,py,pl.size*3.4);
+  g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');
+  ox.globalAlpha=.45*dim;ox.fillStyle=g;ox.beginPath();ox.arc(px,py,pl.size*3.4,0,Math.PI*2);ox.fill();
+  ox.globalAlpha=dim;ox.fillStyle=col;ox.beginPath();ox.arc(px,py,pl.size,0,Math.PI*2);ox.fill();ox.globalAlpha=1;
+ });
+}
+function drawSun(now){
+ const tt=now/1000;
+ if(orbStage==='connecting'){const k=Math.min((now-orbT0)/2100,1);orbEnergy=.36+(.84-.36)*k;orbProgress=k;const stIdx=k<.34?1:(k<.67?2:3);if(stIdx!==orbStep){orbStep=stIdx;stageUI(stIdx)}if(k>=1){orbStage='connected';orbEnergy=1;applyConn(true)}}
+ else if(orbStage==='disconnected'){orbEnergy=Math.max(orbEnergy-.015,.06)}
+ else{orbEnergy=Math.min(orbEnergy+.02,1)}
+ const breath=1+Math.sin(tt*1.5)*.022;
+ const R=82*breath*(0.8+0.2*orbEnergy);
+ const cx=170+mxP*4.5, cy=170+myP*4.5;
+ sx.clearRect(0,0,340,340);
+ const haloR=132+(170-132)*orbEnergy;
+ const halo=sx.createRadialGradient(cx,cy,R*.35,cx,cy,haloR);
+ halo.addColorStop(0,'rgba(255,205,70,'+(.5*orbEnergy)+')');
+ halo.addColorStop(.55,'rgba(255,170,40,'+(.2*orbEnergy)+')');
+ halo.addColorStop(1,'rgba(255,160,40,0)');
+ sx.fillStyle=halo;sx.beginPath();sx.arc(cx,cy,haloR,0,Math.PI*2);sx.fill();
+ if(orbStage==='disconnected'){
+  const g=sx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,'#3a4a5e');g.addColorStop(.6,'#141e2c');g.addColorStop(1,'#05090f');
+  sx.fillStyle=g;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+  sx.strokeStyle='rgba(160,190,220,.35)';sx.lineWidth=1.2;sx.stroke();
+ }else{
+  const g=sx.createRadialGradient(cx-R*.16,cy-R*.2,R*.05,cx,cy,R);
+  g.addColorStop(0,'#fffbe8');g.addColorStop(.35,'#ffe873');g.addColorStop(.7,'#ffc21f');g.addColorStop(.92,'#ff9d2e');g.addColorStop(1,'#ff8a2a');
+  sx.fillStyle=g;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+  const hi=sx.createRadialGradient(cx-R*.34,cy-R*.4,0,cx-R*.34,cy-R*.4,R*.55);
+  hi.addColorStop(0,'rgba(255,255,255,.6)');hi.addColorStop(1,'rgba(255,255,255,0)');
+  sx.fillStyle=hi;sx.beginPath();sx.arc(cx,cy,R,0,Math.PI*2);sx.fill();
+ }
+ if(orbStage==='connecting'){
+  sx.beginPath();sx.arc(cx,cy,R+14,0,Math.PI*2);sx.strokeStyle='rgba(255,181,46,.18)';sx.lineWidth=3.4;sx.stroke();
+  sx.beginPath();sx.arc(cx,cy,R+14,-Math.PI/2,-Math.PI/2+orbProgress*Math.PI*2);sx.strokeStyle='#ffb52e';sx.lineWidth=3.4;sx.lineCap='round';sx.stroke();
+ }
+}
+function orbLoop(now){drawOrbits(now);drawSun(now);requestAnimationFrame(orbLoop)}
+requestAnimationFrame(orbLoop);
+
+const STAGES={fa:[['در حال انتخاب سرور…','بهترین مسیر برای اینترنت تو انتخاب می‌شود.'],['در حال شروع هسته…','هستهٔ اتصال راه‌اندازی می‌شود.'],['در حال بررسی تونل…','سلامت تونل و نشت‌ها بررسی می‌شود.']],en:[['Selecting server…','Choosing the best route for your connection.'],['Starting core…','The connection core is starting.'],['Verifying tunnel…','Checking tunnel health and leaks.']]};
+function stageUI(i){
+ const s=STAGES[lang][i-1]; if(!s)return;
+ $('#orbState').textContent=s[0].replace('…','');
+ $('#connH').textContent=s[0]; $('#connP').textContent=s[1];
+ const pills=$('#stagePills'); pills.classList.add('show');
+ [...pills.children].forEach((el,j)=>{el.className=j+1<i?'done':(j+1===i?'cur':'')});
+}
+function applyConn(v){
+ on=v;sec=0;$('#sunStage').classList.toggle('off',!v);
+ $('#orbState').textContent=v?(lang==='fa'?'متصل است':'Connected'):(lang==='fa'?'قطع است':'Disconnected');
+ $('#connH').textContent=v?(lang==='fa'?'اتصال برقرار و امن است':T.en.connh):(lang==='fa'?'اتصال قطع است':T.en.connhOff);
+ $('#connP').textContent=v?(lang==='fa'?'ترافیک سیستم شما با هویت کامل از تونل رمزنگاری‌شده عبور می‌کند.':T.en.connp):(lang==='fa'?'روی گوی بزن تا دوباره وصل شوی.':'Tap the orb to reconnect.');
+ $('#stagePills').classList.remove('show'); orbStep=0;
+ if(!v)$('#orbTimer').textContent='00:00:00';
+ say(v?(lang==='fa'?'وصل شدیم! ☀️':'Connected! ☀️'):(lang==='fa'?'قطع شد… روی گوی بزن':'Disconnected… tap the orb'));
+}
 /* sun stage */
 let on=true,sec=0;
-$('#orbWrap').addEventListener('click',()=>{on=!on;$('#sunStage').classList.toggle('off',!on);$('#orbState').textContent=on?(lang==='fa'?'متصل است':'Connected'):(lang==='fa'?'قطع است':'Disconnected');$('#connH').textContent=on?(lang==='fa'?'اتصال برقرار و امن است':T.en.connh):(lang==='fa'?'اتصال قطع است':T.en.connhOff);say(on?(lang==='fa'?'وصل شدیم! ☀️':'Connected! ☀️'):(lang==='fa'?'قطع شد… روی خورشید بزن':'Disconnected… tap the sun'));});
+$('#orbWrap').addEventListener('click',()=>{if(orbStage==='connected'){orbStage='disconnected';applyConn(false)}else if(orbStage==='disconnected'){orbStage='connecting';orbT0=performance.now();orbProgress=0;orbStep=1;stageUI(1)}});
 setInterval(()=>{if(on){sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec/60)%60).padStart(2,'0'),s=String(sec%60).padStart(2,'0');$('#orbTimer').textContent=`${h}:${m}:${s}`;$('#dlNum').textContent=(2+Math.random()*6).toFixed(1)+' MB/s';$('#ulNum').textContent=(Math.random()*3).toFixed(1)+' MB/s';}else{$('#dlNum').textContent='0.0 MB/s';$('#ulNum').textContent='0.0 MB/s';}},1000);
 const sparkData=Array.from({length:48},()=>3+Math.random()*5);
 function drawSpark(){const c=$('#spark');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const mx=10;x.beginPath();sparkData.forEach((v,i)=>{const px=i/(sparkData.length-1)*c.width,py=c.height-(v/mx)*c.height*.85-6;i?x.lineTo(px,py):x.moveTo(px,py);});x.strokeStyle=on?'#f59e0b':'#8fa8bc';x.lineWidth=4;x.lineJoin='round';x.stroke();x.lineTo(c.width,c.height);x.lineTo(0,c.height);x.closePath();const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'rgba(255,170,40,.35)');g.addColorStop(1,'rgba(255,170,40,0)');x.fillStyle=g;x.fill();}
 setInterval(()=>{if(on){sparkData.push(2.5+Math.random()*6.5);sparkData.shift();const j=(b,r)=>Math.round(b+(Math.random()*r-r/2));$('#pingNl').textContent=j(83,8)+' ms';$('#pingUk').textContent=j(92,9)+' ms';$('#pingMain').textContent=j(83,8)+' ms';}drawSpark();},900);drawSpark();
+
+/* server card cycle (HomeView active-server card) */
+const SERVERS=[
+ {flag:'🇳🇱',fa:'سرور هوشمند (خودکار)',en:'Smart server (auto)',cityFa:'هلند',cityEn:'Netherlands',ping:'83ms',cc:'NL · Europe/Amsterdam'},
+ {flag:'🇬🇧',fa:'انگلیس — لندن',en:'UK — London',cityFa:'انگلیس',cityEn:'United Kingdom',ping:'92ms',cc:'GB · Europe/London'},
+ {flag:'🇮🇷',fa:'تانل ملی ایران',en:'Iran national tunnel',cityFa:'ایران',cityEn:'Iran',ping:'نیم‌بها',cc:'IR · Asia/Tehran'}];
+let srvIdx=0;
+function srvUI(){const s=SERVERS[srvIdx];$('#srvFlag').textContent=s.flag;$('#srvName').textContent=lang==='fa'?s.fa:s.en;$('#srvCity').textContent=lang==='fa'?s.cityFa:s.cityEn;$('#srvPing').textContent=s.ping;$('#moonFlag').textContent=s.flag;$('#moonSub').textContent=s.cc;}
+$('#srvCard').addEventListener('click',()=>{srvIdx=(srvIdx+1)%SERVERS.length;srvUI();say(lang==='fa'?'سرور عوض شد: '+SERVERS[srvIdx].fa:'Server: '+SERVERS[srvIdx].en)});
+setTimeout(()=>$$('.msg').forEach(m=>m.classList.add('shown')),4200);
 /* reveal + parallax */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('.num'))e.target.querySelectorAll('.num').forEach(runCount);io.unobserve(e.target);}}),{threshold:.12});
 function observeReveals(){$$('.reveal:not(.in)').forEach(el=>io.observe(el));}
@@ -619,7 +834,7 @@ observeReveals();
 setTimeout(()=>$$('.reveal').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.05)e.classList.add('in');}),700);
 function parallax(){const y=scrollY;$$('.blob').forEach((b,i)=>b.style.transform=`translateY(${y*(0.04+i*0.02)}px)`);$$('.sticker').forEach((s,i)=>s.style.translate=`0 ${y*(0.03+i*0.015)}px`);}
 addEventListener('scroll',()=>{parallax();sectionReact();},{passive:true});
-const sky=$('#stageSky');if(sky){sky.addEventListener('mousemove',e=>{const r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$$('#stageSky .node').forEach((n,i)=>n.style.translate=`${x*(8+i*4)}px ${y*(8+i*4)}px`);$('.rays').style.translate=`${x*-12}px ${y*-12}px`;});}
+const sky=$('#stageSky');if(sky){sky.addEventListener('mousemove',e=>{const r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$$('#stageSky .node').forEach((n,i)=>n.style.translate=`${x*(8+i*4)}px ${y*(8+i*4)}px`);const ry=$('.rays');if(ry)ry.style.translate=`${x*-12}px ${y*-12}px`;});}
 $$('.card,.plan,.loc,.step').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;});el.addEventListener('mouseleave',()=>el.style.transform='');});
 /* mascot planet */
 const stage=$('#planetStage'),bubble=$('#mBubble');let sleepT=null,poseT=null,sleeping=false;
