@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روزنه ☀️ Roozaneh — اینترنت آزاد، امن و پایدار</title>
+<meta name="description" content="روزنه؛ وی‌پی‌ان سریع و امن با آی‌پی ثابت و تمیز، تانل ملی نیم‌بها، تست رایگان و تحویل آنی در ربات تلگرام.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e2238'/%3E%3Ccircle cx='32' cy='34' r='11' fill='%23ffb52e'/%3E%3Cellipse cx='32' cy='34' rx='21' ry='8.5' fill='none' stroke='%230dbd8b' stroke-width='2.6' transform='rotate(-18 32 34)'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rz-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amber:#f59e0b; --amber2:#ff7a3c; --teal:#0dbd8b; --blue:#2aabee;
+  --grad:linear-gradient(135deg,#ffb52e,#ff7a3c);
+  --radius:22px;
+  --deep:#fff7e8; --deep2:#ffffff; --card:#ffffff; --card2:#fff3da;
+  --line:rgba(150,90,10,.14); --text:#16283c; --muted:#5d7288;
+  --shadow:0 24px 50px rgba(200,120,20,.18);
+  --sticker-shadow:0 8px 0 rgba(200,120,20,.14), 0 16px 30px rgba(200,120,20,.20);
+}
+[data-theme="dark"]{
+  --deep:#0a1420; --deep2:#101e2e; --card:#16283c; --card2:#1c3249;
+  --line:rgba(255,255,255,.09); --text:#eaf2f9; --muted:#93a9bd;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --sticker-shadow:0 10px 0 rgba(0,0,0,.3), 0 18px 34px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Vazirmatn','Inter',system-ui,sans-serif;background:var(--deep);color:var(--text);line-height:1.75;overflow-x:hidden;transition:background .5s,color .5s}
+[dir="ltr"] body{font-family:'Inter','Vazirmatn',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+/* scene */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.b1{width:560px;height:560px;background:#ffd98a;top:-180px;inset-inline-end:-140px}
+.b2{width:460px;height:460px;background:#a8e6ff;top:34%;inset-inline-start:-180px;opacity:.4}
+.b3{width:520px;height:520px;background:#b9f2dc;bottom:-220px;inset-inline-end:16%;opacity:.45}
+[data-theme="dark"] .b1{background:#7a4a08;opacity:.5}
+[data-theme="dark"] .b2{background:#0b3a5c;opacity:.55}
+[data-theme="dark"] .b3{background:#06402e;opacity:.5}
+.cloud{position:absolute;background:rgba(255,255,255,.92);border-radius:999px;opacity:0;transition:opacity .6s;animation:drift 14s ease-in-out infinite alternate}
+[data-theme="light"] .cloud{opacity:.95}
+.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.c1{width:180px;height:52px;top:12%;inset-inline-start:7%}.c1::before{width:80px;height:80px;top:-38px;inset-inline-start:28px}.c1::after{width:54px;height:54px;top:-24px;inset-inline-start:96px}
+.c2{width:130px;height:40px;top:26%;inset-inline-end:10%}.c2::before{width:58px;height:58px;top:-28px;inset-inline-start:18px}.c2::after{width:40px;height:40px;top:-16px;inset-inline-start:68px}
+.c3{width:220px;height:60px;top:64%;inset-inline-start:12%}.c3::before{width:96px;height:96px;top:-46px;inset-inline-start:34px}.c3::after{width:64px;height:64px;top:-28px;inset-inline-start:118px}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(22px)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0}
+[data-theme="dark"] .star{opacity:.85;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--deep) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.18rem}
+.brand svg{width:34px;height:34px;border-radius:9px;box-shadow:0 6px 14px rgba(255,150,40,.3)}
+.nav-links{display:flex;gap:18px;margin-inline-start:14px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--amber2)}
+.nav-tools{margin-inline-start:auto;display:flex;gap:10px}
+.tool-btn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 15px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:7px}
+.tool-btn:hover{border-color:var(--amber)}
+.lang-box{position:relative}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;min-width:150px;z-index:60}
+.lang-menu.open{display:block}
+.lang-menu button{display:flex;width:100%;gap:8px;align-items:center;background:none;border:none;color:var(--text);font:inherit;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;text-align:start}
+.lang-menu button:hover{background:var(--card2)}
+/* hero */
+.hero{position:relative;padding:74px 22px 30px;text-align:center}
+.sticker{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;font-size:.9rem;box-shadow:var(--sticker-shadow);display:flex;align-items:center;gap:8px;z-index:2}
+.sticker svg{width:17px;height:17px}
+.sticker .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(13,189,139,.2)}
+.s-a{top:84px;inset-inline-end:1.5%;transform:rotate(-6deg);animation:floaty 6s ease-in-out infinite}
+.s-b{top:664px;inset-inline-start:3%;transform:rotate(5deg);animation:floaty 7s ease-in-out infinite .6s}
+.s-c{top:478px;inset-inline-end:2%;transform:rotate(4deg);animation:floaty 6.5s ease-in-out infinite 1.1s}
+.s-d{top:712px;inset-inline-end:3%;transform:rotate(-5deg);animation:floaty 7.5s ease-in-out infinite .3s}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;text-align:start;max-width:1040px;margin:0 auto}
+.hero-logo{width:118px;height:118px;border-radius:30px;box-shadow:var(--sticker-shadow);animation:floaty 5s ease-in-out infinite;display:block}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.18;margin:26px 0 14px}
+[dir="ltr"] h1{line-height:1.08;letter-spacing:-.03em}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:560px;color:var(--muted);font-size:1.14rem}
+.cta-row{display:flex;gap:14px;margin:26px 0 20px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .18s,box-shadow .18s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(255,140,40,.42)}
+.btn-s{background:var(--card);border-color:var(--line);color:var(--text)}
+.badges{display:flex;gap:9px;flex-wrap:wrap}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.badge b{color:var(--text)}
+/* phone */
+.phone{width:250px;height:500px;margin:0 auto;background:#0b141f;border:3px solid #23384c;border-radius:38px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(-3deg);animation:floaty 7s ease-in-out infinite}
+.phone-bar{display:flex;align-items:center;gap:9px;background:#17212b;color:#e8f1f8;padding:12px 14px;font-weight:800;font-size:.92rem}
+.phone-bar svg{width:30px;height:30px;border-radius:8px}
+.phone-bar small{display:block;color:#7d94a8;font-weight:600;font-size:.7rem;line-height:1.2}
+.chat{padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:#0e1621;height:100%}
+.msg{max-width:82%;padding:8px 11px;border-radius:14px;font-size:.78rem;line-height:1.55;color:#e8f1f8;opacity:0;transform:translateY(10px);animation:msgin .5s forwards}
+.msg.bot{background:#182533;align-self:flex-start;border-end-start-radius:4px}
+.msg.me{background:#2b5278;align-self:flex-end;border-end-end-radius:4px}
+.msg b{color:#ffb52e}
+@keyframes msgin{to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:4px;padding:10px 12px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8fa8bc;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.s-a{--r:-6deg}.s-b{--r:5deg}.s-c{--r:4deg}.s-d{--r:-5deg}.phone{--r:-3deg}
+/* sun stage */
+.sun-stage{max-width:900px;margin:64px auto 0;position:relative;text-align:center}
+.stage-sky{position:relative;height:460px;display:grid;place-items:center}
+.rays{position:absolute;width:min(560px,115vw);height:min(560px,115vw);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,190,60,.22) 0 8deg,transparent 8deg 24deg,rgba(255,190,60,.16) 24deg 32deg,transparent 32deg 48deg,rgba(255,190,60,.22) 48deg 56deg,transparent 56deg 72deg,rgba(255,190,60,.16) 72deg 80deg,transparent 80deg 96deg,rgba(255,190,60,.22) 96deg 104deg,transparent 104deg 120deg,rgba(255,190,60,.16) 120deg 128deg,transparent 128deg 144deg,rgba(255,190,60,.22) 144deg 152deg,transparent 152deg 168deg,rgba(255,190,60,.16) 168deg 176deg,transparent 176deg 192deg,rgba(255,190,60,.22) 192deg 200deg,transparent 200deg 216deg,rgba(255,190,60,.16) 216deg 224deg,transparent 224deg 240deg,rgba(255,190,60,.22) 240deg 248deg,transparent 248deg 264deg,rgba(255,190,60,.16) 264deg 272deg,transparent 272deg 288deg,rgba(255,190,60,.22) 288deg 296deg,transparent 296deg 312deg,rgba(255,190,60,.16) 312deg 320deg,transparent 320deg 336deg,rgba(255,190,60,.22) 336deg 344deg,transparent 344deg 360deg);-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);animation:spin 46s linear infinite;opacity:.9}
+.sun-stage.off .rays{opacity:.12;animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+.halo{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,50,.4),transparent 68%);animation:haloPulse 3.4s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+.big-orb-wrap{position:relative;width:300px;height:300px;cursor:pointer;z-index:3}
+.big-orbit{position:absolute;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--amber) 34%,transparent)}
+.big-orbit.bo1{inset:0;animation:spin 22s linear infinite}
+.big-orbit.bo2{inset:26px;border-color:color-mix(in srgb,var(--blue) 30%,transparent);animation:spinR 30s linear infinite}
+.big-orbit .odot{position:absolute;width:11px;height:11px;border-radius:50%}
+.bo1 .odot{top:7%;inset-inline-end:11%;background:var(--amber2);box-shadow:0 0 14px var(--amber2)}
+.bo2 .odot{bottom:5%;inset-inline-start:16%;background:var(--blue);box-shadow:0 0 14px var(--blue)}
+.big-planet{position:absolute;top:-14px;inset-inline-start:-16px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff5e2,#0dbd8b 55%,#0a7a5c);box-shadow:0 0 0 6px rgba(13,189,139,.16),0 14px 26px rgba(0,0,0,.25);z-index:4;animation:floaty 5s ease-in-out infinite}
+.big-orb{position:absolute;inset:58px;border-radius:50%;background:radial-gradient(circle at 42% 32%,#fff6cc,#ffd23e 44%,#ff9d2e 78%,#ff7a3c);box-shadow:0 0 90px rgba(255,170,40,.6),inset 0 -18px 36px rgba(200,90,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5b3400;font-weight:900;transition:all .45s;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.big-orb .st{font-size:1.3rem}
+.big-orb .tm{font-family:'JetBrains Mono',monospace;font-size:.92rem;direction:ltr}
+.sun-stage.off .big-orb{background:radial-gradient(circle at 42% 32%,#7d8ea3,#43576e 60%,#24344a);box-shadow:none;color:#dbe7f4;animation:none}
+.sun-stage.off .big-planet{filter:grayscale(.7)}
+.node{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.8rem}
+.node .nd{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:1.25rem;box-shadow:var(--sticker-shadow);animation:floaty 6s ease-in-out infinite}
+.node .np{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-family:'JetBrains Mono',monospace;direction:ltr;font-size:.72rem;color:var(--teal)}
+.node.n-nl{top:26px;inset-inline-end:9%}
+.node.n-uk{bottom:52px;inset-inline-end:4%}
+.node.n-ir{bottom:26px;inset-inline-start:5%}
+.node.n-nl .nd{animation-delay:.6s}.node.n-uk .nd{animation-delay:1.2s}.node.n-ir .nd{animation-delay:1.8s}
+.beam{position:absolute;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 7px,transparent 7px 14px);opacity:.55;z-index:1;animation:beamMove 1.1s linear infinite}
+@keyframes beamMove{to{background-position:14px 0}}
+.sun-stage.off .beam{opacity:.08;animation-play-state:paused}
+.beam.b-nl{width:210px;top:96px;inset-inline-end:17%;transform:rotate(24deg)}
+.beam.b-uk{width:230px;bottom:120px;inset-inline-end:15%;transform:rotate(-20deg)}
+.beam.b-ir{width:220px;bottom:96px;inset-inline-start:16%;transform:rotate(18deg)}
+.live-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;position:relative;z-index:4}
+.lchip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 16px;font-weight:800;font-size:.85rem;box-shadow:0 10px 24px rgba(20,38,62,.07);display:flex;gap:8px;align-items:center}
+.lchip b{font-family:'JetBrains Mono',monospace;direction:ltr}
+.lchip .up{color:var(--teal)}
+.spark{width:min(520px,92%);height:64px;margin:16px auto 0;display:block}
+.stage-status{margin-top:10px}
+.conn-h{font-weight:900;font-size:1.2rem}
+.stage-status p{color:var(--muted);font-size:.92rem}
+.srv-card{margin:16px auto 0;width:min(480px,94%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 18px;display:flex;align-items:center;gap:12px;text-align:start;box-shadow:0 12px 30px rgba(20,38,62,.07)}
+.srv-card .sp{font-size:1.35rem;color:var(--amber)}
+.srv-card b{display:block}
+.srv-card small{color:var(--muted)}
+.srv-card .chg{margin-inline-start:auto;color:var(--amber2);font-weight:800;font-size:.88rem;white-space:nowrap}
+/* marquee */
+.marquee{margin:56px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;background:color-mix(in srgb,var(--deep2) 60%,transparent);direction:ltr}
+.mq-track{display:flex;gap:44px;width:max-content;animation:mq 26s linear infinite;font-weight:800;color:var(--muted);white-space:nowrap}
+.mq-track span i{color:var(--amber);font-style:normal;margin-inline-start:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:84px 0 10px}
+.kicker{color:var(--amber2);font-weight:800;letter-spacing:.14em;font-size:.8rem;text-align:center;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;text-align:center;margin:10px 0 12px;line-height:1.3}
+.sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 40px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+/* chips + terminal */
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer;color:var(--text);display:flex;gap:8px;align-items:center;transition:all .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(255,140,40,.4)}
+.term{background:#0b141f;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:start;max-width:760px;margin:0 auto}
+.term-bar{display:flex;align-items:center;gap:8px;background:#17212b;padding:11px 16px}
+.tdot{width:12px;height:12px;border-radius:50%}
+.term-title{color:#8fa8bc;font-size:.85rem;font-weight:700;margin-inline-start:8px}
+.copy-btn{margin-inline-start:auto;background:#23384c;color:#e8f1f8;border:none;border-radius:8px;padding:5px 14px;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+.copy-btn:hover{background:#2b4560}
+.term pre{color:#cfe3f5;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.9;padding:20px 22px;white-space:pre-wrap;min-height:210px;direction:ltr;text-align:left}
+.term pre .cm{color:#6f8aa3}
+.term pre .ok{color:#3ddc97}
+.term pre .hl2{color:#ffb52e}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .tag{position:absolute;top:18px;inset-inline-end:18px;background:var(--card2);border:1px solid var(--line);color:var(--amber2);font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 11px}
+.card h3{font-size:1.12rem;font-weight:900;margin:6px 0 8px}
+.card p{color:var(--muted);font-size:.96rem}
+.mascot-img{width:104px;height:104px;display:block;margin-bottom:8px}
+.m-anim{animation:floaty 4s ease-in-out infinite}
+.m-run{animation:runBob .55s ease-in-out infinite}
+@keyframes runBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.m-wave{animation:waveRock 2.2s ease-in-out infinite}
+@keyframes waveRock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.m-type{animation:typeBob 1.4s ease-in-out infinite}
+@keyframes typeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.m-nod{animation:nod 2.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg) translateY(2px)}}
+.m-lift{animation:lift 2s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.card:hover .mascot-img{transform:scale(1.07)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 14px}
+.stat .num{font-size:2.1rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'JetBrains Mono',monospace;direction:ltr}
+.stat .lbl{color:var(--muted);font-weight:700;font-size:.9rem}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;text-align:center;position:relative;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.plan:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.plan.hot{border:2px solid var(--amber);box-shadow:0 18px 44px rgba(255,150,40,.22)}
+.plan .pop{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--grad);color:#fff;font-weight:800;font-size:.78rem;border-radius:999px;padding:4px 16px;white-space:nowrap}
+[dir="ltr"] .plan .pop{transform:translateX(-50%)}
+.plan h3{font-weight:900;font-size:1.15rem}
+.plan .vol{font-size:2rem;font-weight:900;margin:8px 0 2px}
+.plan .vol small{font-size:.95rem;color:var(--muted)}
+.plan .per{color:var(--muted);font-size:.9rem}
+.plan .price{font-size:1.5rem;font-weight:900;margin:14px 0 4px}
+.plan .price small{font-size:.85rem;color:var(--muted);font-weight:600}
+.plan ul{list-style:none;color:var(--muted);font-size:.92rem;margin:12px 0 20px;display:grid;gap:7px}
+.plan .btn{margin-top:auto;justify-content:center}
+.slider-box{max-width:760px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.slider-box h3{text-align:center;font-weight:900;margin-bottom:6px}
+.slider-box .hint{text-align:center;color:var(--muted);font-size:.92rem;margin-bottom:18px}
+input[type=range]{width:100%;accent-color:var(--amber);height:34px;cursor:pointer}
+.slider-out{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:8px;font-weight:800}
+.slider-out b{font-family:'JetBrains Mono',monospace;direction:ltr;color:var(--amber2)}
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center;transition:transform .2s,box-shadow .2s}
+.loc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.loc .flag{font-size:2.6rem}
+.loc h3{font-weight:900;margin:8px 0 6px}
+.loc p{color:var(--muted);font-size:.94rem}
+.loc .ping{display:inline-block;margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-family:'JetBrains Mono',monospace;direction:ltr;font-weight:700;font-size:.85rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;font-size:1.15rem;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 10px 22px rgba(255,140,40,.4)}
+.step h3{font-weight:900;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+/* brand marks */
+.marks-hero{text-align:center}
+.marks-hero .big-logo{width:150px;height:150px;border-radius:38px;box-shadow:var(--sticker-shadow);animation:floaty 6s ease-in-out infinite}
+.marks-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.mark-pill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:12px;font-weight:800}
+.mark-pill svg{width:40px;height:40px;border-radius:11px}
+.mark-pill small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.lockup{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem}
+.lockup svg{width:44px;height:44px;border-radius:12px}
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font:inherit;font-weight:800;font-size:1rem;text-align:start;padding:17px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq-q .arr{color:var(--amber2);transition:transform .3s;font-size:1.2rem}
+.faq-item.open .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 20px 18px;color:var(--muted)}
+/* news */
+.tg-news{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.tg-news-item{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;align-items:center;transition:transform .2s,box-shadow .2s}
+.tg-news-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tg-news-item .thumb{width:118px;height:118px;flex:0 0 118px;border-radius:16px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center}
+.tg-news-item .thumb svg{width:92px;height:92px}
+.tg-news-item h3{font-weight:900;font-size:1.05rem;margin-bottom:5px}
+.tg-news-item p{color:var(--muted);font-size:.93rem}
+.tg-news-date{color:var(--amber2);font-weight:700;font-size:.82rem;margin-top:7px}
+/* cta + footer */
+.cta-band{margin:80px 0 0;background:linear-gradient(135deg,#ffb52e,#ff7a3c);border-radius:30px;padding:52px 30px;text-align:center;color:#fff;box-shadow:0 26px 60px rgba(255,140,40,.4)}
+.cta-band h2{color:#fff}
+.cta-band p{opacity:.92;max-width:540px;margin:0 auto 24px}
+.cta-band .btn{background:#fff;color:#c25e00;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 110px;text-align:center;color:var(--muted)}
+.foot-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:14px 0;font-weight:700}
+.foot-links a:hover{color:var(--amber2)}
+/* mascot */
+.mascot-wrap{position:fixed;bottom:16px;inset-inline-start:16px;z-index:80;width:104px;text-align:center}
+#planetStage{position:relative;width:104px;height:104px;cursor:pointer;animation:breathe 3.8s ease-in-out infinite}
+#planetStage svg{position:absolute;inset:0;width:104px;height:104px;opacity:0;transition:opacity .25s;filter:drop-shadow(0 12px 22px rgba(20,60,40,.3))}
+#planetStage svg.on{opacity:1}
+#planetStage.hop{animation:hop .55s ease}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-4deg)}100%{transform:translateY(0)}}
+.m-bubble{position:absolute;bottom:112px;inset-inline-start:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 13px;font-size:.8rem;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:all .3s;white-space:nowrap;max-width:230px}
+.m-bubble.show{opacity:1;transform:none}
+@media(max-width:900px){.sticker{display:none}.hero-grid{grid-template-columns:1fr;text-align:center}.hero-logo{margin:0 auto}.lede{margin:0 auto}.cta-row,.badges{justify-content:center}.phone{margin-top:16px}}
+@media(max-width:640px){.nav-links{display:none}.stage-sky{height:380px}.big-orb-wrap{width:240px;height:240px}.big-orb{inset:46px}.rays{width:340px;height:340px}.node .nd{width:38px;height:38px}.beam{display:none}.tg-news-item{flex-direction:column;text-align:center}.mascot-wrap{width:84px}#planetStage{width:84px;height:84px}#planetStage svg{width:84px;height:84px}.m-bubble{bottom:92px}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <span class="star" style="top:12%;left:22%"></span><span class="star" style="top:20%;left:68%;animation-delay:.7s"></span><span class="star" style="top:8%;left:84%;animation-delay:1.3s"></span><span class="star" style="top:38%;left:12%;animation-delay:.4s"></span><span class="star" style="top:52%;left:90%;animation-delay:1s"></span><span class="star" style="top:66%;left:30%;animation-delay:1.7s"></span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="rzTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16324f"/><stop offset="100%" stop-color="#0a1a2e"/></linearGradient>
+<radialGradient id="rzSun" cx="42%" cy="34%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="55%" stop-color="#ffb52e"/><stop offset="100%" stop-color="#ff7a3c"/></radialGradient>
+<radialGradient id="plG" cx="38%" cy="30%"><stop offset="0%" stop-color="#c9f7e6"/><stop offset="55%" stop-color="#18c98f"/><stop offset="100%" stop-color="#0a7a5c"/></radialGradient>
+<symbol id="rz-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="url(#rzTile)"/><ellipse cx="32" cy="34" rx="21" ry="8.5" fill="none" stroke="#0dbd8b" stroke-width="2.4" transform="rotate(-18 32 34)"/><circle cx="32" cy="34" r="10.5" fill="url(#rzSun)"/><g stroke="#ffb52e" stroke-width="3" stroke-linecap="round"><path d="M32 15v4M15 34h4M45 34h4M20 21l3 3M44 21l-3 3"/></g><circle cx="50" cy="26" r="2.6" fill="#2aabee"/></symbol>
+<symbol id="rz-tiny" viewBox="0 0 64 64"><circle cx="32" cy="32" r="15" fill="url(#rzSun)"/><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g></symbol>
+<symbol id="rz-arc" viewBox="0 0 64 64"><circle cx="32" cy="36" r="12" fill="url(#rzSun)"/><path d="M8 44a26 26 0 0 1 48 0" fill="none" stroke="#0dbd8b" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="44" r="3.4" fill="#2aabee"/><path d="M14 52h36" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="pl-base" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="42" ry="13" fill="none" stroke="#f59e0b" stroke-width="4" transform="rotate(-16 50 56)"/><circle cx="50" cy="48" r="29" fill="url(#plG)"/><circle cx="40" cy="44" r="3.1" fill="#06382a"/><circle cx="60" cy="44" r="3.1" fill="#06382a"/><path d="M41 54q9 7 18 0" stroke="#06382a" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="34" cy="53" r="4" fill="rgba(255,150,120,.55)"/><circle cx="66" cy="53" r="4" fill="rgba(255,150,120,.55)"/></symbol>
+<symbol id="pl-agent" viewBox="0 0 100 100"><use href="#pl-base"/><circle cx="78" cy="20" r="8.5" fill="url(#rzSun)"/><g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"><path d="M78 6v3.5M64 20h3.5M88.5 20H92M68 10l2.4 2.4M88 10l-2.4 2.4"/></g></symbol>
+<symbol id="pl-run" viewBox="0 0 100 100"><use href="#pl-base"/><path d="M70 8L60 26h7L62 42 78 22h-7z" fill="#f59e0b"/><path d="M12 40h14M8 52h16M14 64h12" stroke="#2aabee" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="pl-wave" viewBox="0 0 100 100"><use href="#pl-base"/><path d="M76 40q10-8 8-18" stroke="#0a7a5c" stroke-width="4.4" fill="none" stroke-linecap="round"/><circle cx="85" cy="19" r="4.4" fill="#18c98f"/><circle cx="20" cy="76" r="10" fill="url(#plG)"/><circle cx="17" cy="74" r="1.5" fill="#06382a"/><circle cx="23" cy="74" r="1.5" fill="#06382a"/><path d="M17 79q3 2.4 6 0" stroke="#06382a" stroke-width="1.7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pl-type" viewBox="0 0 100 100"><use href="#pl-base"/><rect x="34" y="66" width="32" height="21" rx="3" fill="#23384c"/><rect x="37.5" y="69.5" width="25" height="14" rx="2" fill="#2aabee" opacity=".85"/><path d="M40 74h12M40 79h8" stroke="#eaf6fe" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="pl-shield" viewBox="0 0 100 100"><use href="#pl-base"/><path d="M50 58l14 4.6v9c0 8.6-5.6 14.4-14 18.4C41.6 86 36 80.2 36 71.6v-9z" fill="#0dbd8b" stroke="#0a7a5c" stroke-width="2.4"/><path d="M44 73l4.4 4.4L57 68.4" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pl-lift" viewBox="0 0 100 100"><use href="#pl-base"/><rect x="36" y="6" width="28" height="17" rx="3" fill="#23384c"/><circle cx="43" cy="14.5" r="2.2" fill="#3ddc97"/><path d="M50 11h10M50 17h10" stroke="#8fa8bc" stroke-width="2.2" stroke-linecap="round"/><path d="M38 34q-4-6 0-10M62 34q4-6 0-10" stroke="#0a7a5c" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pl-sleep" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="42" ry="13" fill="none" stroke="#f59e0b" stroke-width="4" transform="rotate(-16 50 56)"/><circle cx="50" cy="48" r="29" fill="url(#plG)"/><path d="M35 45q5 3 10 0M55 45q5 3 10 0" stroke="#06382a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="56" r="3" fill="#06382a"/><text x="72" y="24" font-size="15" font-weight="900" fill="#2aabee">z</text><text x="82" y="13" font-size="11" font-weight="900" fill="#2aabee">z</text></symbol>
+<symbol id="pl-cool" viewBox="0 0 100 100"><use href="#pl-base"/><g fill="#10263f"><rect x="31" y="38" width="16" height="9" rx="4"/><rect x="53" y="38" width="16" height="9" rx="4"/><path d="M47 41h6" stroke="#10263f" stroke-width="3"/></g></symbol>
+<symbol id="pl-think" viewBox="0 0 100 100"><use href="#pl-base"/><circle cx="74" cy="18" r="9" fill="#fff" stroke="#f59e0b" stroke-width="2.4"/><text x="74" y="24" font-size="14" font-weight="900" fill="#f59e0b" text-anchor="middle">?</text><circle cx="64" cy="30" r="2.4" fill="#fff" stroke="#f59e0b" stroke-width="1.6"/></symbol>
+<symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z" fill="#f59e0b"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="#0dbd8b" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.6-3 7.7-7 9.7-4-2-7-5.1-7-9.7V5.6z"/><path d="M9 11.6l2.1 2.1L15.4 9.4" stroke="#f59e0b" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#"><svg><use href="#rz-logo"/></svg><span data-i="brand">روزنه</span></a>
+    <div class="nav-links">
+      <a href="#guide" data-i="n1">راهنما</a><a href="#features" data-i="n2">ویژگی‌ها</a><a href="#plans" data-i="n3">پلن‌ها</a><a href="#servers" data-i="n4">سرورها</a><a href="#faq" data-i="n5">پرسش‌ها</a>
+    </div>
+    <div class="nav-tools">
+      <div class="lang-box">
+        <button class="tool-btn" id="langBtn">🌐 <span id="langLbl">فارسی</span></button>
+        <div class="lang-menu" id="langMenu">
+          <button data-lang="fa">🇮🇷 فارسی</button>
+          <button data-lang="en">🇬🇧 English</button>
+        </div>
+      </div>
+      <button class="tool-btn" id="themeBtn">🌙 <span data-i="th1">تیره</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sticker s-a"><span class="dot"></span><span data-i="st1">آی‌پی ثابت و تمیز</span></div>
+  <div class="sticker s-b"><svg><use href="#rz-arc"/></svg><span data-i="st2">تانل ملی نیم‌بها</span></div>
+  <div class="sticker s-c"><svg><use href="#ic-bolt"/></svg><span data-i="st3">تحویل آنی</span></div>
+  <div class="sticker s-d"><svg><use href="#ic-shield"/></svg><span data-i="st4">ضدنشت</span></div>
+  <div class="hero-grid">
+    <div>
+      <svg class="hero-logo"><use href="#rz-logo"/></svg>
+      <h1><span data-i="h1a">اینترنت آزاد، از</span> <span class="hl" data-i="h1b">روزنه‌ای امن</span></h1>
+      <p class="lede" data-i="lede">آرام، امن، همیشه در دسترس. سرورهای هلند و انگلیس با آی‌پی ثابت و تمیز و تانل ملی نیم‌بها؛ تست رایگان بگیر، خودت قضاوت کن.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener">☀️ <span data-i="cta1">تست رایگان بگیر</span></a>
+        <a class="btn btn-s" href="#plans" data-i="cta2">مشاهده پلن‌ها</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>99.9%</b> <span data-i="bd1">پایداری</span></span>
+        <span class="badge"><b>1:1</b> <span data-i="bd2">ترافیک واقعی</span></span>
+        <span class="badge"><b>10</b> <span data-i="bd3">کانفیگ در هر اشتراک</span></span>
+        <span class="badge" data-i="bd4">بدون محدودیت کاربر همزمان</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-bar"><svg><use href="#rz-logo"/></svg><span>روزنه<small data-i="ph0">ربات آنلاین</small></span></div>
+      <div class="chat">
+        <div class="msg bot" style="animation-delay:.4s" data-i="ph1">سلام! به روزنه خوش آمدی ☀️ اینترنت آزاد و امن از همین‌جا شروع می‌شود.</div>
+        <div class="msg me" style="animation-delay:1.3s" data-i="ph2">تست رایگان می‌خوام</div>
+        <div class="msg bot" style="animation-delay:2.2s"><span data-i="ph3">لینک تست آماده شد</span> ✅<br><b>sub.roozaneh…</b></div>
+        <div class="msg me" style="animation-delay:3.1s" data-i="ph4">وصل شد! سرعتش عالیه 😍</div>
+        <div class="msg bot" style="animation-delay:4s"><span data-i="ph5">پلن استاندارد برایت فعال شد</span> 🚀<br><span data-i="ph6">هلند، انگلیس و تانل ملی در دسترس‌اند.</span></div>
+        <div class="msg bot typing" style="animation-delay:4.9s"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sun-stage" id="sunStage">
+    <div class="stage-sky" id="stageSky">
+      <div class="rays"></div><div class="halo"></div>
+      <div class="beam b-nl"></div><div class="beam b-uk"></div><div class="beam b-ir"></div>
+      <div class="node n-nl"><span class="nd">🇳🇱</span><span data-i="l1">هلند</span><span class="np" id="pingNl">83 ms</span></div>
+      <div class="node n-uk"><span class="nd">🇬🇧</span><span data-i="l2">انگلیس</span><span class="np" id="pingUk">92 ms</span></div>
+      <div class="node n-ir"><span class="nd">🇮🇷</span><span data-i="l3s">تانل ملی</span><span class="np" data-i="half">نیم‌بها</span></div>
+      <div class="big-orb-wrap" id="orbWrap">
+        <div class="big-orbit bo1"><span class="odot"></span></div>
+        <div class="big-orbit bo2"><span class="odot"></span></div>
+        <div class="big-planet"></div>
+        <div class="big-orb"><span class="st" id="orbState" data-i="connected">متصل است</span><span class="tm" id="orbTimer">00:00:00</span></div>
+      </div>
+    </div>
+    <div class="live-chips">
+      <span class="lchip">⬇️ <span data-i="sd5">دانلود</span> <b id="dlNum">0.0 MB/s</b></span>
+      <span class="lchip">⬆️ <span data-i="sd6">آپلود</span> <b id="ulNum">0.0 MB/s</b></span>
+      <span class="lchip">📶 <span data-i="sd8">پینگ</span> <b class="up" id="pingMain">83 ms</b></span>
+      <span class="lchip">🛡️ <span data-i="tun">تونل سیستمی TUN</span></span>
+    </div>
+    <canvas class="spark" id="spark" width="1040" height="128"></canvas>
+    <div class="stage-status">
+      <div class="conn-h" id="connH" data-i="connh">اتصال برقرار و امن است</div>
+      <p data-i="connp">ترافیک سیستم شما با هویت کامل از تونل رمزنگاری‌شده عبور می‌کند.</p>
+    </div>
+    <div class="srv-card"><span class="sp">✦</span><span><b data-i="srv1">سرور هوشمند (خودکار)</b><small data-i="srv2">انتخاب خودکار بین ۸ مسیر فعال</small></span><span class="chg" data-i="srv3">تغییر سرور ‹</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+<main class="wrap">
+<section id="guide">
+  <p class="kicker reveal" data-i="k1">شروع در چند دقیقه</p>
+  <h2 class="reveal" data-i="t1">دستگاهت را انتخاب کن</h2>
+  <p class="sub reveal d1" data-i="s1">راهنمای اتصال برای هر دستگاه آماده است؛ برنامه را نصب کن، لینک اشتراک را وارد کن و وصل شو.</p>
+  <div class="chips reveal d2" id="chips"></div>
+  <div class="term reveal d3">
+    <div class="term-bar"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="term-title" id="termTitle">setup — Roozaneh</span><button class="copy-btn" id="copyBtn" data-i="copy">کپی</button></div>
+    <pre id="termBody"></pre>
+  </div>
+</section>
+
+<section id="features">
+  <p class="kicker reveal" data-i="k2">چرا روزنه</p>
+  <h2 class="reveal" data-i="t2">ساخته‌شده برای اینترنت ایران</h2>
+  <p class="sub reveal d1" data-i="s2">ترکیب تانل ملی نیم‌بها و پروتکل‌های نسل جدید؛ ساده برای همه، شفاف برای متخصصان.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="tag" data-i="tg1">هسته</span><svg class="mascot-img m-anim"><use href="#pl-agent"/></svg><h3 data-i="f1t">آی‌پی ثابت و تمیز</h3><p data-i="f1p">بدون کپچای اعصاب‌خردکن و بلاک‌شدن وسط کار؛ مناسب هوش مصنوعی، یوتیوب و ترید.</p></div>
+    <div class="card reveal d1"><span class="tag" data-i="tg2">امنیت</span><svg class="mascot-img m-lift"><use href="#pl-shield"/></svg><h3 data-i="f2t">ضدنشت</h3><p data-i="f2p">DNS و WebRTC زیر کنترل؛ خودت با تست رایگان در سایت‌های نشت‌یاب بررسی‌اش کن.</p></div>
+    <div class="card reveal d2"><span class="tag" data-i="tg3">تانل ملی</span><svg class="mascot-img m-nod"><use href="#pl-type"/></svg><h3 data-i="f3t">تانل ملی نیم‌بها</h3><p data-i="f3p">ترافیک مسیر داخلی نیم‌بها تا یک‌سوم محاسبه می‌شود و صفحه‌ها سریع‌تر باز می‌شوند.</p></div>
+    <div class="card reveal"><span class="tag" data-i="tg4">مقیاس</span><svg class="mascot-img m-wave"><use href="#pl-wave"/></svg><h3 data-i="f4t">کاربر همزمان نامحدود</h3><p data-i="f4p">یک اشتراک روی موبایل، لپ‌تاپ و تبلت؛ بدون محدودیت تعداد دستگاه.</p></div>
+    <div class="card reveal d1"><span class="tag" data-i="tg5">شفافیت</span><svg class="mascot-img m-run"><use href="#pl-run"/></svg><h3 data-i="f5t">ترافیک واقعی ۱:۱</h3><p data-i="f5p">بدون ضریب و بدون سوخت؛ هر گیگی که می‌خری همان گیگ را مصرف می‌کنی.</p></div>
+    <div class="card reveal d2"><span class="tag" data-i="tg6">صرفه‌جویی</span><svg class="mascot-img m-type"><use href="#pl-lift"/></svg><h3 data-i="f6t">انتقال حجم باقی‌مانده</h3><p data-i="f6p">حجم مصرف‌نشده هنگام تمدید نمی‌سوزد و به دورهٔ جدید منتقل می‌شود.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><div class="num" data-count="99.9" data-suffix="%">0%</div><div class="lbl" data-i="stt1">پایداری سرورها</div></div>
+    <div class="stat reveal d1"><div class="num" data-count="10">0</div><div class="lbl" data-i="stt2">کانفیگ در هر اشتراک</div></div>
+    <div class="stat reveal d2"><div class="num" data-count="83" data-suffix="ms">0ms</div><div class="lbl" data-i="stt3">پینگ هلند از ایران</div></div>
+    <div class="stat reveal d3"><div class="num" data-count="1" data-suffix="Gbps">0</div><div class="lbl" data-i="stt4">پورت دیتاسنتر</div></div>
+  </div>
+</section>
+
+<section id="plans">
+  <p class="kicker reveal" data-i="k3">تعرفه‌ها</p>
+  <h2 class="reveal" data-i="t3">پلن‌های روزنه</h2>
+  <p class="sub reveal d1" data-i="s3">پرداخت کارت‌به‌کارت ریالی، تأیید فیش و تحویل آنی لینک اشتراک در ربات.</p>
+  <div class="plans">
+    <div class="plan reveal">
+      <h3 data-i="p1t">اقتصادی</h3><div class="vol">25 <small>GB</small></div><div class="per" data-i="per1">ماهانه</div>
+      <div class="price">۲۱۵٬۰۰۰ <small data-i="toman">تومان</small></div>
+      <ul><li data-i="pf1">۱۰ کانفیگ کامل</li><li data-i="pf2">هلند + انگلیس + تانل ملی</li><li data-i="pf3">کاربر همزمان نامحدود</li></ul>
+      <a class="btn btn-s" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" data-i="buy">خرید در ربات</a>
+    </div>
+    <div class="plan hot reveal d1">
+      <span class="pop" data-i="pop">پیشنهاد روزنه</span>
+      <h3 data-i="p2t">استاندارد</h3><div class="vol">45 <small>GB</small></div><div class="per" data-i="per1">ماهانه</div>
+      <div class="price">۲۹۵٬۰۰۰ <small data-i="toman">تومان</small></div>
+      <ul><li data-i="pf1">۱۰ کانفیگ کامل</li><li data-i="pf2">هلند + انگلیس + تانل ملی</li><li data-i="pf4">انتقال حجم باقی‌مانده</li></ul>
+      <a class="btn btn-p" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" data-i="buy">خرید در ربات</a>
+    </div>
+    <div class="plan reveal d2">
+      <h3 data-i="p3t">حرفه‌ای</h3><div class="vol">75 <small>GB</small></div><div class="per" data-i="per1">ماهانه</div>
+      <div class="price">۳۹۵٬۰۰۰ <small data-i="toman">تومان</small></div>
+      <ul><li data-i="pf1">۱۰ کانفیگ کامل</li><li data-i="pf5">آی‌پی ثابت اختصاصی‌تر</li><li data-i="pf4">انتقال حجم باقی‌مانده</li></ul>
+      <a class="btn btn-s" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" data-i="buy">خرید در ربات</a>
+    </div>
+    <div class="plan reveal d3">
+      <h3 data-i="p4t">اختصاصی سه‌ماهه</h3><div class="vol">150 <small>GB</small></div><div class="per" data-i="per3">۹۰ روزه</div>
+      <div class="price">۸۹۰٬۰۰۰ <small data-i="toman">تومان</small></div>
+      <ul><li data-i="pf6">به‌صرفه‌ترین انتخاب</li><li data-i="pf1">۱۰ کانفیگ کامل</li><li data-i="pf4">انتقال حجم باقی‌مانده</li></ul>
+      <a class="btn btn-s" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" data-i="buy">خرید در ربات</a>
+    </div>
+  </div>
+  <div class="slider-box reveal">
+    <h3 data-i="sl1">حجم دلخواه بساز</h3>
+    <p class="hint" data-i="sl2">اسلایدر را حرکت بده؛ قیمت ماهانه همان لحظه محاسبه می‌شود.</p>
+    <input type="range" id="volRange" min="25" max="150" step="5" value="45">
+    <div class="slider-out"><span><span data-i="sl3">حجم</span>: <b id="volOut">45 GB</b></span><span><span data-i="sl4">قیمت ماهانه</span>: <b id="priceOut">۲۹۵٬۰۰۰ تومان</b></span></div>
+  </div>
+</section>
+
+<section id="servers">
+  <p class="kicker reveal" data-i="k4">لوکیشن‌ها</p>
+  <h2 class="reveal" data-i="t4">سرورهای روزنه</h2>
+  <p class="sub reveal d1" data-i="s4">هر اشتراک حدود ده کانفیگ دارد: Reality و xhttp مستقیم و CDN و تانل ملی؛ بدون تنظیم دستی پیچیده.</p>
+  <div class="locs">
+    <div class="loc reveal"><div class="flag">🇳🇱</div><h3 data-i="l1">هلند</h3><p data-i="l1p">کم‌ریسک‌ترین آی‌پی؛ امتیاز سلامت ۰ از ۱۰۰</p><span class="ping">83 ms</span></div>
+    <div class="loc reveal d1"><div class="flag">🇬🇧</div><h3 data-i="l2">انگلیس</h3><p data-i="l2p">آی‌پی تمیز کم‌ریسک؛ بدون بلاک‌لیست</p><span class="ping">92 ms</span></div>
+    <div class="loc reveal d2"><div class="flag">🇮🇷</div><h3 data-i="l3">تانل ملی ایران</h3><p data-i="l3p">ترافیک نیم‌بها تا یک‌سوم؛ بازشدن سریع‌تر صفحه‌ها</p><span class="ping" data-i="half">نیم‌بها</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <p class="kicker reveal" data-i="k5">چطور کار می‌کند</p>
+  <h2 class="reveal" data-i="t5">از انتخاب تا اتصال، سه قدم</h2>
+  <p class="sub reveal d1" data-i="s5">بدون معطلی و بدون پیچیدگی فنی؛ همه‌چیز داخل ربات تلگرام.</p>
+  <div class="steps">
+    <div class="step reveal"><div class="n">۱</div><h3 data-i="w1t">پلن را در ربات انتخاب کن</h3><p data-i="w1p">یا اول تست رایگان بگیر و کیفیت را روی اینترنت خودت بسنج.</p></div>
+    <div class="step reveal d1"><div class="n">۲</div><h3 data-i="w2t">پرداخت و ارسال فیش</h3><p data-i="w2p">کارت‌به‌کارت ریالی؛ فیش را در ربات بفرست تا در صف تأیید قرار بگیرد.</p></div>
+    <div class="step reveal d2"><div class="n">۳</div><h3 data-i="w3t">لینک اتصال را آنی بگیر</h3><p data-i="w3p">لینک اشتراک صادر می‌شود؛ در برنامه واردش کن و وصل شو.</p></div>
+  </div>
+</section>
+
+<section id="brand">
+  <p class="kicker reveal" data-i="k6">برند</p>
+  <h2 class="reveal" data-i="t6">یک خورشید، یک روزنه</h2>
+  <p class="sub reveal d1" data-i="s6">نشان روزنه در هر اندازه: ساده، گرم و خوانا.</p>
+  <div class="marks-hero reveal"><svg class="big-logo"><use href="#rz-logo"/></svg></div>
+  <div class="marks-row">
+    <div class="mark-pill reveal"><svg><use href="#rz-logo"/></svg><span><span data-i="m1">نشان اصلی</span><small data-i="m1s">آیکون برنامه و آواتار</small></span></div>
+    <div class="mark-pill reveal d1"><svg><use href="#rz-tiny"/></svg><span><span data-i="m2">نشان کوچک</span><small data-i="m2s">فاوآیکون و سایزهای ریز</small></span></div>
+    <div class="mark-pill reveal d2"><svg><use href="#rz-arc"/></svg><span><span data-i="m3">نشان مدار</span><small data-i="m3s">استیکر و لودینگ</small></span></div>
+    <div class="mark-pill reveal d3"><span class="lockup"><svg><use href="#rz-logo"/></svg>روزنه</span><span><small data-i="m4">لوگو و نام کنار هم</small></span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="kicker reveal" data-i="k7">پرسش‌های متداول</p>
+  <h2 class="reveal" data-i="t7">پاسخ‌های شفاف</h2>
+  <p class="sub reveal d1" data-i="s7">هرچه دربارهٔ تست، پرداخت و اتصال باید بدانی.</p>
+  <div class="faq" id="faqBox"></div>
+</section>
+
+<section id="news">
+  <p class="kicker reveal" data-i="k8">تازه‌های روزنه</p>
+  <h2 class="reveal" data-i="t8">خبرهای کانال</h2>
+  <p class="sub reveal d1" data-i="s8">آخرین اطلاعیه‌ها و بهبودهای سرویس.</p>
+  <div class="tg-news">
+    <article class="tg-news-item reveal"><div class="thumb"><svg><use href="#pl-agent"/></svg></div><div><h3 data-i="nw1t">سایت یکپارچهٔ روزنه آمد</h3><p data-i="nw1p">فروش، تست رایگان، راهنمای اتصال و پشتیبانی حالا در یک سایت یکپارچه کنار هم‌اند.</p><p class="tg-news-date" data-i="nw1d">۲۸ آذر ۱۴۰۵</p></div></article>
+    <article class="tg-news-item reveal d1"><div class="thumb"><svg><use href="#pl-run"/></svg></div><div><h3 data-i="nw2t">سرورهای هلند و انگلیس پایدارتر شدند</h3><p data-i="nw2p">مسیرهای Reality و xhttp بهینه شدند و پینگ هلند از ایران به حدود ۸۳ میلی‌ثانیه رسید.</p><p class="tg-news-date" data-i="nw2d">۲۶ آذر ۱۴۰۵</p></div></article>
+    <article class="tg-news-item reveal"><div class="thumb"><svg><use href="#pl-shield"/></svg></div><div><h3 data-i="nw3t">ضدنشت را خودت تست کن</h3><p data-i="nw3p">با تست رایگان در سایت‌های نشت‌یاب بررسی کن که DNS و WebRTC تو زیر کنترل‌اند.</p><p class="tg-news-date" data-i="nw3d">۲۴ آذر ۱۴۰۵</p></div></article>
+    <article class="tg-news-item reveal d1"><div class="thumb"><svg><use href="#pl-wave"/></svg></div><div><h3 data-i="nw4t">حجم باقی‌مانده دیگر نمی‌سوزد</h3><p data-i="nw4p">هنگام تمدید، حجم مصرف‌نشده به دورهٔ جدید منتقل می‌شود؛ بدون سوخت و بدون ضریب.</p><p class="tg-news-date" data-i="nw4d">۲۱ آذر ۱۴۰۵</p></div></article>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <h2 data-i="ct1">طلوعت را شروع کن</h2>
+  <p data-i="ct2">تست رایگان بگیر، روی اینترنت خودت بسنج و اگر راضی بودی پلنت را فعال کن.</p>
+  <a class="btn" href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener">☀️ <span data-i="cta1">تست رایگان بگیر</span></a>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#" style="justify-content:center"><svg><use href="#rz-logo"/></svg><span data-i="brand">روزنه</span></a>
+    <div class="foot-links">
+      <a href="https://t.me/RoozanehNetBot" target="_blank" rel="noopener" data-i="fl1">ربات خرید</a>
+      <a href="https://t.me/joinroozaneh" target="_blank" rel="noopener" data-i="fl2">کانال روزنه</a>
+      <a href="https://t.me/RoozanehHelp" target="_blank" rel="noopener" data-i="fl3">پشتیبانی</a>
+    </div>
+    <p data-i="ft">روزنه ☀️ اینترنت آزاد، امن و پایدار — ساخته‌شده با دقت برای کاربران ایران.</p>
+  </div>
+</footer>
+
+<div class="mascot-wrap">
+  <div class="m-bubble" id="mBubble"></div>
+  <div id="planetStage" title="Roozaneh planet">
+    <svg data-pose="idle" class="on"><use href="#pl-base"/></svg>
+    <svg data-pose="wave"><use href="#pl-wave"/></svg>
+    <svg data-pose="jump"><use href="#pl-agent"/></svg>
+    <svg data-pose="sleep"><use href="#pl-sleep"/></svg>
+    <svg data-pose="cool"><use href="#pl-cool"/></svg>
+    <svg data-pose="think"><use href="#pl-think"/></svg>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const faText={}; $$('[data-i]').forEach(el=>faText[el.dataset.i]=el.textContent);
+const T={en:{brand:'Roozaneh',n1:'Guide',n2:'Features',n3:'Plans',n4:'Servers',n5:'FAQ',th1:'Dark',st1:'Clean fixed IP',st2:'Half-price national tunnel',st3:'Instant delivery',st4:'No leaks',h1a:'Free internet, through a',h1b:'safe Roozaneh',lede:'Calm, safe, always within reach. Netherlands and UK servers with a clean fixed IP and a half-price national tunnel — take a free test and judge for yourself.',cta1:'Get a free test',cta2:'View plans',bd1:'uptime',bd2:'real traffic',bd3:'configs per subscription',bd4:'Unlimited simultaneous users',ph0:'bot online',ph1:'Hi! Welcome to Roozaneh ☀️ Free, safe internet starts here.',ph2:'I want a free test',ph3:'Your test link is ready',ph4:'Connected! The speed is great 😍',ph5:'Standard plan activated for you',ph6:'Netherlands, UK and the national tunnel are ready.',l1:'Netherlands',l2:'United Kingdom',l3s:'National tunnel',half:'Half-price',connected:'Connected',sd5:'Download',sd6:'Upload',sd8:'Ping',tun:'System TUN tunnel',connh:'Connection established and secure',connp:'Your system traffic passes through the encrypted tunnel with a clean identity.',srv1:'Smart server (auto)',srv2:'Auto-pick among 8 active routes',srv3:'Change server ›',k1:'Start in minutes',t1:'Pick your device',s1:'Connection guides are ready for every device: install the app, paste your subscription link, connect.',copy:'Copy',k2:'Why Roozaneh',t2:'Built for Iran\u2019s internet',s2:'A half-price national tunnel plus next-gen protocols — simple for everyone, transparent for experts.',tg1:'Core',tg2:'Safety',tg3:'National',tg4:'Scale',tg5:'Honest',tg6:'Saver',f1t:'Clean fixed IP',f1p:'No captcha walls and no mid-work blocks — good for AI tools, YouTube and trading.',f2t:'No leaks',f2p:'DNS and WebRTC under control; verify it yourself with the free test on leak-check sites.',f3t:'Half-price national tunnel',f3p:'Domestic traffic counts at half to one-third, and pages open faster.',f4t:'Unlimited simultaneous users',f4p:'One subscription on phone, laptop and tablet — no device limit.',f5t:'Real 1:1 traffic',f5p:'No multipliers, no burn: every gigabyte you buy is a gigabyte you use.',f6t:'Leftover volume carries over',f6p:'Unused volume does not burn on renewal; it moves to the next period.',stt1:'Server uptime',stt2:'Configs per subscription',stt3:'NL ping from Iran',stt4:'Datacenter port',k3:'Pricing',t3:'Roozaneh plans',s3:'Rial card-to-card payment, receipt approval and instant subscription delivery in the bot.',p1t:'Economic',p2t:'Standard',p3t:'Professional',p4t:'Exclusive 3-month',per1:'monthly',per3:'90 days',toman:'toman',pop:'Roozaneh pick',pf1:'10 full configs',pf2:'NL + UK + national tunnel',pf3:'Unlimited simultaneous users',pf4:'Leftover volume carries over',pf5:'Cleaner dedicated IP',pf6:'Best value',buy:'Buy in the bot',sl1:'Build your own volume',sl2:'Move the slider; the monthly price updates instantly.',sl3:'Volume',sl4:'Monthly price',k4:'Locations',t4:'Roozaneh servers',s4:'Every subscription carries about ten configs: Reality and xhttp, direct and CDN, plus the national tunnel — no complex manual setup.',l1p:'Lowest-risk IP; health score 0 of 100',l2p:'Clean low-risk IP; no blacklists',l3:'Iran national tunnel',l3p:'Half-price traffic to one-third; faster page loads',k5:'How it works',t5:'From picking to connecting, three steps',s5:'No waiting, no technical maze — everything happens inside the Telegram bot.',w1t:'Pick a plan in the bot',w1p:'Or take the free test first and measure quality on your own connection.',w2t:'Pay and send the receipt',w2p:'Rial card-to-card; send the receipt in the bot for approval.',w3t:'Get your link instantly',w3p:'Your subscription link is issued; paste it into the app and connect.',k6:'Brand',t6:'One sun, one Roozaneh',s6:'The Roozaneh mark at every size: simple, warm, readable.',m1:'Main mark',m1s:'App icon & avatar',m2:'Tiny mark',m2s:'Favicon & tiny sizes',m3:'Orbit mark',m3s:'Stickers & loading',m4:'Logo + wordmark',k7:'FAQ',t7:'Clear answers',s7:'Everything about tests, payment and connecting.',k8:'Roozaneh news',t8:'From the channel',s8:'Latest announcements and service improvements.',nw1t:'The unified Roozaneh site is here',nw1p:'Sales, free tests, connection guides and support now live on one unified site.',nw1d:'Dec 19, 2026',nw2t:'NL and UK servers got steadier',nw2p:'Reality and xhttp routes were tuned; NL ping from Iran is around 83 ms.',nw2d:'Dec 17, 2026',nw3t:'Test the no-leak promise yourself',nw3p:'With the free test, check on leak sites that your DNS and WebRTC stay controlled.',nw3d:'Dec 15, 2026',nw4t:'Leftover volume no longer burns',nw4p:'On renewal, unused volume moves to the next period — no burn, no multipliers.',nw4d:'Dec 12, 2026',ct1:'Start your sunrise',ct2:'Take the free test, measure it on your own connection, and activate your plan if you are happy.',fl1:'Buy bot',fl2:'Roozaneh channel',fl3:'Support',ft:'Roozaneh ☀️ Free, safe, stable internet — built with care for users in Iran.',disconnected:'Disconnected',connhOff:'Connection is off',connpOff:'Tap the sun to reconnect and secure your traffic.',copied:'Copied ✓',mq:['Instant delivery','Unlimited users','Real 1:1 traffic','Clean fixed IP','Half-price national tunnel','No leaks','VLESS Reality','xhttp','24/7 support','Free test']}};
+let lang=localStorage.getItem('rz-lang')||'fa';
+function setLang(l){lang=l;localStorage.setItem('rz-lang',l);const html=document.documentElement;html.lang=l;html.dir=l==='fa'?'rtl':'ltr';$('#langLbl').textContent=l==='fa'?'فارسی':'English';
+$$('[data-i]').forEach(el=>{const k=el.dataset.i;el.textContent=l==='fa'?faText[k]:(T.en[k]??faText[k]);});
+$('#themeBtn span').textContent=document.documentElement.dataset.theme==='dark'?(l==='fa'?'روشن':'Light'):(l==='fa'?'تیره':'Dark');
+buildMarquee();buildChips();buildFaq();setDevice(curDev,true);updatePrice();if(!on){$('#orbState').textContent=T.en.disconnected&&l==='en'?T.en.disconnected:'قطع است';$('#connH').textContent=l==='fa'?'اتصال قطع است':T.en.connhOff;}}
+function setTheme(th){document.documentElement.dataset.theme=th;localStorage.setItem('rz-theme',th);$('#themeBtn span').textContent=th==='dark'?(lang==='fa'?'روشن':'Light'):(lang==='fa'?'تیره':'Dark');$('#themeBtn').firstChild.textContent=th==='dark'?'☀️ ':'🌙 ';base();}
+$('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#langBtn').addEventListener('click',e=>{e.stopPropagation();$('#langMenu').classList.toggle('open');});
+document.addEventListener('click',()=>$('#langMenu').classList.remove('open'));
+$$('#langMenu button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+/* marquee */
+function buildMarquee(){const items=lang==='fa'?['تحویل آنی','کاربر نامحدود','ترافیک واقعی ۱:۱','آی‌پی ثابت تمیز','تانل ملی نیم‌بها','ضدنشت','VLESS Reality','xhttp','پشتیبانی ۲۴/۷','تست رایگان']:T.en.mq;const half=items.map(x=>`<span>${x}<i>✦</i></span>`).join('');$('#mqTrack').innerHTML=half+half;}
+/* devices + terminal typing */
+const DEVICES={android:{label:{fa:'📱 اندروید',en:'📱 Android'},title:'setup — Android · v2rayNG',lines:['<span class="cm"># Roozaneh setup — Android</span>','1. Install <span class="hl2">v2rayNG</span> from Google Play','2. Open the bot: <span class="hl2">@RoozanehNetBot</span>','3. Copy your subscription link','4. v2rayNG → + → Import config from clipboard','5. Tap ▶ and connect','<span class="ok">✓ Connected — NL · 83ms</span>'],copy:'v2rayNG → Import config from clipboard → paste your Roozaneh subscription link'},
+ios:{label:{fa:'🍎 آیفون',en:'🍎 iPhone'},title:'setup — iOS · Streisand',lines:['<span class="cm"># Roozaneh setup — iPhone</span>','1. Install <span class="hl2">Streisand</span> from the App Store','2. Open the bot: <span class="hl2">@RoozanehNetBot</span>','3. Copy your subscription link','4. Streisand → + → Add from clipboard','5. Enable the connection','<span class="ok">✓ Connected — UK · 92ms</span>'],copy:'Streisand → Add from clipboard → paste your Roozaneh subscription link'},
+windows:{label:{fa:'🪟 ویندوز',en:'🪟 Windows'},title:'setup — Windows · Roozaneh Desktop',lines:['<span class="cm"># Roozaneh setup — Windows</span>','1. Install <span class="hl2">Roozaneh Desktop</span>','2. Paste your subscription link','3. Pick Smart server (auto)','4. Press the sun ☀️','<span class="ok">✓ Connected — TUN system tunnel on</span>'],copy:'Roozaneh Desktop → paste subscription link → press the sun'},
+mac:{label:{fa:'💻 مک',en:'💻 Mac'},title:'setup — macOS · Streisand',lines:['<span class="cm"># Roozaneh setup — macOS</span>','1. Install <span class="hl2">Streisand</span> from the App Store','2. Open the bot: <span class="hl2">@RoozanehNetBot</span>','3. Copy your subscription link','4. Streisand → + → Add from clipboard','5. Enable the connection','<span class="ok">✓ Connected — NL · 83ms</span>'],copy:'Streisand → Add from clipboard → paste your Roozaneh subscription link'}};
+let curDev='android',typeTimer=null;
+function buildChips(){const c=$('#chips');c.innerHTML='';Object.keys(DEVICES).forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===curDev?' on':'');b.textContent=DEVICES[k].label[lang];b.onclick=()=>setDevice(k);c.appendChild(b);});}
+function typeInto(lines){const pre=$('#termBody');clearInterval(typeTimer);pre.innerHTML='';let li=0;function nextLine(){if(li>=lines.length)return;const div=document.createElement('div');pre.appendChild(div);const tmp=document.createElement('div');tmp.innerHTML=lines[li];const plain=tmp.textContent;let ci=0;typeTimer=setInterval(()=>{ci++;div.textContent=plain.slice(0,ci);if(ci>=plain.length){clearInterval(typeTimer);div.innerHTML=lines[li];li++;setTimeout(nextLine,90);}},13);}nextLine();}
+function setDevice(k,instant){curDev=k;buildChips();$('#termTitle').textContent=DEVICES[k].title;if(instant){$('#termBody').innerHTML=DEVICES[k].lines.map(l=>`<div>${l}</div>`).join('');}else typeInto(DEVICES[k].lines);}
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(DEVICES[curDev].copy);}catch(e){}$('#copyBtn').textContent=lang==='fa'?'کپی شد ✓':T.en.copied;setTimeout(()=>$('#copyBtn').textContent=lang==='fa'?'کپی':'Copy',1600);});
+/* faq */
+const FAQ={fa:[['تست رایگان چطور کار می‌کند؟','در ربات روزنه روی «تست رایگان» بزن؛ لینک تست همان لحظه صادر می‌شود. روی اینترنت خودت سرعت و پایداری را بسنج و بعد با خیال راحت پلن بگیر.'],['پرداخت چطور است؟','پرداخت کارت‌به‌کارت ریالی است. فیش را در ربات ارسال می‌کنی و پس از تأیید، لینک اشتراک به‌صورت آنی صادر می‌شود.'],['چند دستگاه می‌توانند وصل شوند؟','محدودیتی برای تعداد کاربر همزمان نیست؛ یک اشتراک را روی موبایل، لپ‌تاپ و تبلت استفاده کن.'],['تانل ملی نیم‌بها یعنی چه؟','ترافیک مسیر داخلی با تانل ملی نیم‌بها تا یک‌سوم محاسبه می‌شود؛ هم حجم کمتر مصرف می‌شود هم صفحه‌ها سریع‌تر باز می‌شوند.'],['آی‌پی ثابت و تمیز چه مزیتی دارد؟','آی‌پی ثابت و کم‌ریسک یعنی کپچای کمتر، بلاک‌شدن کمتر و تجربهٔ روان‌تر در هوش مصنوعی، یوتیوب و ترید.'],['حجم باقی‌مانده می‌سوزد؟','نه. هنگام تمدید، حجم مصرف‌نشده به دورهٔ جدید منتقل می‌شود و ترافیک با ضریب ۱:۱ واقعی محاسبه می‌شود.'],['روی چه دستگاه‌هایی کار می‌کند؟','اندروید، آیفون، ویندوز و مک؛ راهنمای هر دستگاه در همین سایت و داخل ربات آماده است.'],['پشتیبانی چطور پاسخ می‌دهد؟','پشتیبانی روزنه در تلگرام پاسخ‌گوست؛ از دکمهٔ پشتیبانی در ربات یا لینک پایین سایت پیام بده.']],en:[['How does the free test work?','Tap “Free test” in the Roozaneh bot and your test link is issued instantly. Measure speed and stability on your own connection, then pick a plan with confidence.'],['How do I pay?','Payment is rial card-to-card. Send the receipt in the bot; once approved, your subscription link is issued instantly.'],['How many devices can connect?','There is no simultaneous-user limit: use one subscription on phone, laptop and tablet.'],['What is the half-price national tunnel?','Domestic traffic through the national tunnel counts at half to one-third, so you use less volume and pages open faster.'],['Why a clean fixed IP?','A fixed low-risk IP means fewer captchas, fewer blocks and a smoother experience with AI tools, YouTube and trading.'],['Does leftover volume burn?','No. On renewal, unused volume carries to the next period, and traffic is counted at a real 1:1 rate.'],['Which devices are supported?','Android, iPhone, Windows and Mac — guides for each are on this site and inside the bot.'],['How does support work?','Roozaneh support answers on Telegram; message us from the support button in the bot or the link at the bottom of this site.']]};
+function buildFaq(){const box=$('#faqBox');box.innerHTML='';FAQ[lang].forEach(([q,a],i)=>{const d=document.createElement('div');d.className='faq-item reveal'+(i%2?' d1':'');d.innerHTML=`<button class="faq-q">${q}<span class="arr">▾</span></button><div class="faq-a"><p>${a}</p></div>`;d.querySelector('.faq-q').onclick=()=>{const open=d.classList.contains('open');$$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0';});if(!open){d.classList.add('open');const p=d.querySelector('.faq-a');p.style.maxHeight=p.scrollHeight+'px';}};box.appendChild(d);});observeReveals();}
+/* counters */
+function runCount(el){const target=parseFloat(el.dataset.count),suf=el.dataset.suffix||'',dec=String(el.dataset.count).includes('.')?1:0;const t0=performance.now();function step(t){const p=Math.min(1,(t-t0)/1400);el.textContent=(target*p).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+/* pricing slider */
+const TIERS=[[25,215000],[45,295000],[75,395000],[150,790000]];
+function priceFor(v){for(let i=0;i<TIERS.length-1;i++){const[a,pa]=TIERS[i],[b,pb]=TIERS[i+1];if(v<=b)return Math.round((pa+(pb-pa)*(v-a)/(b-a))/5000)*5000;}return 790000;}
+function fmt(n){return lang==='fa'?n.toLocaleString('fa-IR'):n.toLocaleString('en-US');}
+function updatePrice(){const v=+$('#volRange').value;$('#volOut').textContent=v+' GB';$('#priceOut').textContent=fmt(priceFor(v))+' '+(lang==='fa'?'تومان':'toman');}
+$('#volRange').addEventListener('input',updatePrice);
+/* sun stage */
+let on=true,sec=0;
+$('#orbWrap').addEventListener('click',()=>{on=!on;$('#sunStage').classList.toggle('off',!on);$('#orbState').textContent=on?(lang==='fa'?'متصل است':'Connected'):(lang==='fa'?'قطع است':'Disconnected');$('#connH').textContent=on?(lang==='fa'?'اتصال برقرار و امن است':T.en.connh):(lang==='fa'?'اتصال قطع است':T.en.connhOff);say(on?(lang==='fa'?'وصل شدیم! ☀️':'Connected! ☀️'):(lang==='fa'?'قطع شد… روی خورشید بزن':'Disconnected… tap the sun'));});
+setInterval(()=>{if(on){sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec/60)%60).padStart(2,'0'),s=String(sec%60).padStart(2,'0');$('#orbTimer').textContent=`${h}:${m}:${s}`;$('#dlNum').textContent=(2+Math.random()*6).toFixed(1)+' MB/s';$('#ulNum').textContent=(Math.random()*3).toFixed(1)+' MB/s';}else{$('#dlNum').textContent='0.0 MB/s';$('#ulNum').textContent='0.0 MB/s';}},1000);
+const sparkData=Array.from({length:48},()=>3+Math.random()*5);
+function drawSpark(){const c=$('#spark');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const mx=10;x.beginPath();sparkData.forEach((v,i)=>{const px=i/(sparkData.length-1)*c.width,py=c.height-(v/mx)*c.height*.85-6;i?x.lineTo(px,py):x.moveTo(px,py);});x.strokeStyle=on?'#f59e0b':'#8fa8bc';x.lineWidth=4;x.lineJoin='round';x.stroke();x.lineTo(c.width,c.height);x.lineTo(0,c.height);x.closePath();const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'rgba(255,170,40,.35)');g.addColorStop(1,'rgba(255,170,40,0)');x.fillStyle=g;x.fill();}
+setInterval(()=>{if(on){sparkData.push(2.5+Math.random()*6.5);sparkData.shift();const j=(b,r)=>Math.round(b+(Math.random()*r-r/2));$('#pingNl').textContent=j(83,8)+' ms';$('#pingUk').textContent=j(92,9)+' ms';$('#pingMain').textContent=j(83,8)+' ms';}drawSpark();},900);drawSpark();
+/* reveal + parallax */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('.num'))e.target.querySelectorAll('.num').forEach(runCount);io.unobserve(e.target);}}),{threshold:.12});
+function observeReveals(){$$('.reveal:not(.in)').forEach(el=>io.observe(el));}
+observeReveals();
+setTimeout(()=>$$('.reveal').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.05)e.classList.add('in');}),700);
+function parallax(){const y=scrollY;$$('.blob').forEach((b,i)=>b.style.transform=`translateY(${y*(0.04+i*0.02)}px)`);$$('.sticker').forEach((s,i)=>s.style.translate=`0 ${y*(0.03+i*0.015)}px`);}
+addEventListener('scroll',()=>{parallax();sectionReact();},{passive:true});
+const sky=$('#stageSky');if(sky){sky.addEventListener('mousemove',e=>{const r=sky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$$('#stageSky .node').forEach((n,i)=>n.style.translate=`${x*(8+i*4)}px ${y*(8+i*4)}px`);$('.rays').style.translate=`${x*-12}px ${y*-12}px`;});}
+$$('.card,.plan,.loc,.step').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;});el.addEventListener('mouseleave',()=>el.style.transform='');});
+/* mascot planet */
+const stage=$('#planetStage'),bubble=$('#mBubble');let sleepT=null,poseT=null,sleeping=false;
+const MSGS={fa:['سلام! من سیارهٔ روزنه‌ام 🪐','تست رایگان رو امتحان کردی؟','هلند امروز ۸۳ میلی‌ثانیه‌ست ⚡','تانل ملی نیم‌بهاست، یادت نره','روی خورشید بزن، اتصال رو ببین ☀️'],en:['Hi! I am the Roozaneh planet 🪐','Tried the free test yet?','NL is at 83 ms today ⚡','National tunnel is half-price','Tap the sun to see the connection ☀️']};
+let mi=0;
+function pose(p){$$('#planetStage svg').forEach(s=>s.classList.toggle('on',s.dataset.pose===p));}
+function base(){pose(document.documentElement.dataset.theme==='light'?'cool':'idle');}
+function say(txt,ms=2600){bubble.textContent=txt;bubble.classList.add('show');clearTimeout(bubble._t);bubble._t=setTimeout(()=>bubble.classList.remove('show'),ms);}
+function hop(){stage.classList.remove('hop');void stage.offsetWidth;stage.classList.add('hop');pose('jump');clearTimeout(poseT);poseT=setTimeout(base,650);}
+function armSleep(){clearTimeout(sleepT);sleepT=setTimeout(()=>{sleeping=true;pose('sleep');},20000);}
+function wake(){if(sleeping){sleeping=false;pose('wave');say(lang==='fa'?'بیدار شدم! 😊':'I am awake! 😊');setTimeout(base,900);}armSleep();}
+stage.addEventListener('click',()=>{wake();hop();say(MSGS[lang][mi++%MSGS[lang].length]);});
+document.addEventListener('mousemove',e=>{wake();const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/300)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/300));stage.style.transform=`translate(${dx*5}px,${dy*4}px) rotate(${dx*4}deg)`;});
+document.addEventListener('touchstart',wake,{passive:true});
+let lastSec='';
+function sectionReact(){const secs=['guide','features','plans','servers','how','brand','faq','news'];let cur='';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.55)cur=id;});if(cur&&cur!==lastSec){lastSec=cur;const react={plans:lang==='fa'?'پلن استاندارد پیشنهاد منه ☀️':'Standard is my pick ☀️',servers:lang==='fa'?'هلند یا انگلیس؟ هر دو تمیزن':'NL or UK? Both are clean',faq:lang==='fa'?'سؤالی داری؟ اینجام':'Questions? I am here',news:lang==='fa'?'خبر تازه داریم!':'Fresh news!'};if(react[cur]){pose('think');say(react[cur]);setTimeout(base,1600);}}}
+/* init */
+setTheme(localStorage.getItem('rz-theme')||'light');
+setLang(lang);
+armSleep();
+setTimeout(()=>say(MSGS[lang][0]),1400);
+</script>
+</body>
+</html>
